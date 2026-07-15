@@ -1,0 +1,2132 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="[REDACTED] 사업 분석 및 NUG 인사이트 리포트">
+  <meta name="generated-date" content="2026-07-15">
+  <meta name="report-version" content="v2 (sentiment integrated)">
+  <title>[REDACTED] 사업 분석 &amp; NUG 인사이트 리포트</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0"></script>
+  <style>
+/* ============================================================
+   Game Business Report - Stylesheet
+   ============================================================
+   색상 팔레트:
+     Primary:   #4A90E2 (파란색)
+     Secondary: #F5A623 (주황색)
+     Success:   #7ED321 (녹색)
+     Danger:    #D0021B (빨간색)
+     Dark:      #2C3E50 (짙은 남색)
+     Light:     #ECF0F1 (밝은 회색)
+   ============================================================ */
+
+/* --- Reset & Base --- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --color-primary: #4A90E2;
+  --color-primary-light: #7DB4F0;
+  --color-primary-dark: #357ABD;
+  --color-secondary: #F5A623;
+  --color-secondary-light: #F8C56D;
+  --color-success: #7ED321;
+  --color-success-light: #A8E66A;
+  --color-danger: #D0021B;
+  --color-danger-light: #E8546A;
+  --color-dark: #2C3E50;
+  --color-dark-light: #34495E;
+  --color-light: #ECF0F1;
+  --color-light-dark: #BDC3C7;
+  --color-white: #FFFFFF;
+  --color-text: #2C3E50;
+  --color-text-muted: #7F8C8D;
+  --font-family: 'Segoe UI', 'Malgun Gothic', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-size-base: 16px;
+  --font-size-sm: 14px;
+  --font-size-xs: 12px;
+  --font-size-lg: 18px;
+  --font-size-xl: 24px;
+  --font-size-2xl: 32px;
+  --font-size-3xl: 48px;
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-2xl: 48px;
+  --spacing-3xl: 64px;
+  --border-radius: 8px;
+  --border-radius-sm: 4px;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.1);
+  --shadow-lg: 0 8px 24px rgba(0,0,0,0.12);
+}
+
+html {
+  font-size: var(--font-size-base);
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-family);
+  color: var(--color-text);
+  background-color: var(--color-white);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* --- Cover Page --- */
+.cover-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: linear-gradient(135deg, var(--color-dark) 0%, var(--color-primary-dark) 100%);
+  color: var(--color-white);
+  padding: var(--spacing-2xl);
+  position: relative;
+  overflow: hidden;
+}
+
+.cover-page::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at 30% 50%, rgba(74,144,226,0.15) 0%, transparent 50%),
+              radial-gradient(circle at 70% 80%, rgba(245,166,35,0.1) 0%, transparent 40%);
+  pointer-events: none;
+}
+
+.cover-page .report-badge {
+  display: inline-block;
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 20px;
+  padding: var(--spacing-xs) var(--spacing-lg);
+  font-size: var(--font-size-sm);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: var(--spacing-xl);
+  position: relative;
+}
+
+.cover-page .game-name {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: var(--spacing-md);
+  position: relative;
+}
+
+.cover-page .report-title {
+  font-size: clamp(1.2rem, 3vw, 1.8rem);
+  font-weight: 300;
+  opacity: 0.9;
+  margin-bottom: var(--spacing-2xl);
+  position: relative;
+}
+
+.cover-page .cover-meta {
+  display: flex;
+  gap: var(--spacing-xl);
+  font-size: var(--font-size-sm);
+  opacity: 0.8;
+  position: relative;
+}
+
+.cover-page .cover-meta span {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+/* --- Table of Contents --- */
+.toc-section {
+  max-width: 700px;
+  margin: var(--spacing-3xl) auto;
+  padding: var(--spacing-2xl);
+}
+
+.toc-section h2 {
+  font-size: var(--font-size-2xl);
+  color: var(--color-dark);
+  margin-bottom: var(--spacing-xl);
+  padding-bottom: var(--spacing-md);
+  border-bottom: 3px solid var(--color-primary);
+}
+
+.toc-list {
+  list-style: none;
+  counter-reset: toc-counter;
+}
+
+.toc-list li {
+  counter-increment: toc-counter;
+  margin-bottom: var(--spacing-sm);
+}
+
+.toc-list li a {
+  display: flex;
+  align-items: baseline;
+  color: var(--color-text);
+  padding: var(--spacing-sm) 0;
+  border-bottom: 1px dotted var(--color-light-dark);
+  transition: color 0.2s;
+}
+
+.toc-list li a:hover {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.toc-list li a::before {
+  content: counter(toc-counter, decimal-leading-zero);
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-right: var(--spacing-md);
+  min-width: 28px;
+}
+
+.toc-list li a .toc-title {
+  flex: 1;
+}
+
+.toc-list li a .toc-page {
+  margin-left: var(--spacing-sm);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+/* --- Report Container --- */
+.report-container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: var(--spacing-lg) var(--spacing-xl);
+}
+
+/* --- Section Headers --- */
+.report-section {
+  margin-bottom: var(--spacing-3xl);
+  scroll-margin-top: var(--spacing-lg);
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-xl);
+  padding-bottom: var(--spacing-md);
+  border-left: 4px solid var(--color-primary);
+  padding-left: var(--spacing-md);
+}
+
+.section-number {
+  font-size: var(--font-size-3xl);
+  font-weight: 800;
+  color: var(--color-primary);
+  opacity: 0.3;
+  line-height: 1;
+}
+
+.section-title {
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  color: var(--color-dark);
+}
+
+.section-subtitle {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  margin-top: var(--spacing-xs);
+}
+
+/* --- Executive Summary --- */
+.executive-summary {
+  background: linear-gradient(135deg, #f8fbff 0%, #f0f6ff 100%);
+  border: 1px solid rgba(74,144,226,0.2);
+  border-radius: var(--border-radius);
+  padding: var(--spacing-2xl);
+  margin-bottom: var(--spacing-3xl);
+}
+
+.executive-summary .summary-title {
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  color: var(--color-dark);
+  margin-bottom: var(--spacing-lg);
+}
+
+/* --- Key Metrics Strip --- */
+.metrics-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-xl);
+}
+
+.metric-card {
+  background: var(--color-white);
+  border-radius: var(--border-radius);
+  padding: var(--spacing-lg);
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--color-light);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.metric-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.metric-card .metric-icon {
+  font-size: var(--font-size-xl);
+  margin-bottom: var(--spacing-sm);
+}
+
+.metric-card .metric-value {
+  font-size: var(--font-size-2xl);
+  font-weight: 800;
+  color: var(--color-dark);
+  line-height: 1.2;
+}
+
+.metric-card .metric-label {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-top: var(--spacing-xs);
+}
+
+.metric-card .metric-trend {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  margin-top: var(--spacing-sm);
+  padding: 2px 8px;
+  border-radius: 12px;
+}
+
+.metric-card .metric-trend.up {
+  color: var(--color-success);
+  background: rgba(126,211,33,0.1);
+}
+
+.metric-card .metric-trend.down {
+  color: var(--color-danger);
+  background: rgba(208,2,27,0.1);
+}
+
+.metric-card .metric-trend.neutral {
+  color: var(--color-text-muted);
+  background: rgba(127,140,141,0.1);
+}
+
+/* --- Metric Card Grid (4-column) --- */
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-xl);
+}
+
+/* --- Chart Container --- */
+.chart-container {
+  max-width: 700px;
+  margin: var(--spacing-xl) auto;
+  padding: var(--spacing-lg);
+  background: var(--color-white);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--color-light);
+}
+
+.chart-container .chart-title {
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  color: var(--color-dark);
+  margin-bottom: var(--spacing-xs);
+}
+
+.chart-container .chart-subtitle {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  margin-bottom: var(--spacing-md);
+}
+
+.chart-container canvas {
+  width: 100% !important;
+  max-height: 400px;
+}
+
+.chart-container .chart-caption {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  text-align: center;
+  margin-top: var(--spacing-md);
+  font-style: italic;
+}
+
+.chart-container .chart-insights {
+  margin-top: var(--spacing-md);
+  padding-top: var(--spacing-md);
+  border-top: 1px solid var(--color-light);
+}
+
+.chart-container .chart-insights ul {
+  list-style: none;
+  padding: 0;
+}
+
+.chart-container .chart-insights li {
+  position: relative;
+  padding-left: var(--spacing-lg);
+  margin-bottom: var(--spacing-sm);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.chart-container .chart-insights li::before {
+  content: '\2022';
+  position: absolute;
+  left: var(--spacing-sm);
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+/* --- Insight Box --- */
+.insight-box {
+  background: #f8fbff;
+  border-left: 4px solid var(--color-primary);
+  border-radius: 0 var(--border-radius) var(--border-radius) 0;
+  padding: var(--spacing-lg);
+  margin: var(--spacing-lg) 0;
+}
+
+.insight-box.warning {
+  background: #fffdf5;
+  border-left-color: var(--color-secondary);
+}
+
+.insight-box.success {
+  background: #f5fff0;
+  border-left-color: var(--color-success);
+}
+
+.insight-box.danger {
+  background: #fff5f5;
+  border-left-color: var(--color-danger);
+}
+
+.insight-box .insight-title {
+  font-size: var(--font-size-base);
+  font-weight: 700;
+  color: var(--color-dark);
+  margin-bottom: var(--spacing-sm);
+}
+
+.insight-box .insight-content {
+  font-size: var(--font-size-sm);
+  color: var(--color-dark-light);
+  line-height: 1.7;
+}
+
+/* --- Key Finding Highlight --- */
+.key-finding {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+  color: var(--color-white);
+  border-radius: var(--border-radius);
+  padding: var(--spacing-xl);
+  margin: var(--spacing-xl) 0;
+}
+
+.key-finding .finding-label {
+  font-size: var(--font-size-xs);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  opacity: 0.8;
+  margin-bottom: var(--spacing-sm);
+}
+
+.key-finding .finding-text {
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* --- Data Tables --- */
+.data-table-wrapper {
+  overflow-x: auto;
+  margin: var(--spacing-lg) 0;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-sm);
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-sm);
+}
+
+.data-table thead th {
+  background: var(--color-dark);
+  color: var(--color-white);
+  font-weight: 600;
+  padding: var(--spacing-md) var(--spacing-lg);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.data-table thead th:first-child {
+  border-radius: var(--border-radius) 0 0 0;
+}
+
+.data-table thead th:last-child {
+  border-radius: 0 var(--border-radius) 0 0;
+}
+
+.data-table tbody td {
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-bottom: 1px solid var(--color-light);
+}
+
+.data-table tbody tr:nth-child(even) {
+  background: #f9fafb;
+}
+
+.data-table tbody tr:hover {
+  background: #f0f6ff;
+}
+
+.data-table tbody tr:last-child td:first-child {
+  border-radius: 0 0 0 var(--border-radius);
+}
+
+.data-table tbody tr:last-child td:last-child {
+  border-radius: 0 0 var(--border-radius) 0;
+}
+
+.data-table .highlight-row {
+  background: rgba(74,144,226,0.08) !important;
+  font-weight: 600;
+}
+
+.data-table .value-positive {
+  color: var(--color-success);
+  font-weight: 600;
+}
+
+.data-table .value-negative {
+  color: var(--color-danger);
+  font-weight: 600;
+}
+
+/* --- Source Citations --- */
+.source-citations {
+  margin-top: var(--spacing-2xl);
+  padding-top: var(--spacing-lg);
+  border-top: 1px solid var(--color-light);
+}
+
+.source-citations .citation-title {
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: var(--spacing-md);
+}
+
+.source-citations ol {
+  list-style: none;
+  counter-reset: citation-counter;
+  padding: 0;
+}
+
+.source-citations li {
+  counter-increment: citation-counter;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  padding: var(--spacing-xs) 0;
+  padding-left: var(--spacing-xl);
+  position: relative;
+  line-height: 1.6;
+}
+
+.source-citations li::before {
+  content: '[' counter(citation-counter) ']';
+  position: absolute;
+  left: 0;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.source-citations li a {
+  color: var(--color-primary);
+  word-break: break-all;
+}
+
+/* --- SWOT Matrix --- */
+.swot-matrix {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-md);
+  margin: var(--spacing-xl) 0;
+}
+
+.swot-quadrant {
+  border-radius: var(--border-radius);
+  padding: var(--spacing-lg);
+  min-height: 200px;
+}
+
+.swot-quadrant.strengths {
+  background: rgba(126,211,33,0.08);
+  border: 1px solid rgba(126,211,33,0.25);
+}
+
+.swot-quadrant.weaknesses {
+  background: rgba(208,2,27,0.06);
+  border: 1px solid rgba(208,2,27,0.2);
+}
+
+.swot-quadrant.opportunities {
+  background: rgba(74,144,226,0.06);
+  border: 1px solid rgba(74,144,226,0.2);
+}
+
+.swot-quadrant.threats {
+  background: rgba(245,166,35,0.08);
+  border: 1px solid rgba(245,166,35,0.25);
+}
+
+.swot-quadrant .swot-header {
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  margin-bottom: var(--spacing-md);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.swot-quadrant.strengths .swot-header { color: #5BA018; }
+.swot-quadrant.weaknesses .swot-header { color: var(--color-danger); }
+.swot-quadrant.opportunities .swot-header { color: var(--color-primary); }
+.swot-quadrant.threats .swot-header { color: #D4850A; }
+
+.swot-quadrant ul {
+  list-style: none;
+  padding: 0;
+}
+
+.swot-quadrant li {
+  position: relative;
+  padding-left: var(--spacing-lg);
+  margin-bottom: var(--spacing-sm);
+  font-size: var(--font-size-sm);
+  line-height: 1.6;
+}
+
+.swot-quadrant li::before {
+  content: '\25CF';
+  position: absolute;
+  left: 0;
+  font-size: 8px;
+  top: 6px;
+}
+
+.swot-quadrant.strengths li::before { color: var(--color-success); }
+.swot-quadrant.weaknesses li::before { color: var(--color-danger); }
+.swot-quadrant.opportunities li::before { color: var(--color-primary); }
+.swot-quadrant.threats li::before { color: var(--color-secondary); }
+
+/* --- Cross Strategy Section --- */
+.swot-strategies {
+  margin-top: var(--spacing-xl);
+}
+
+.swot-strategies .strategy-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-md);
+}
+
+.strategy-card {
+  background: var(--color-white);
+  border-radius: var(--border-radius);
+  padding: var(--spacing-lg);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--color-light);
+}
+
+.strategy-card .strategy-label {
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: var(--spacing-sm);
+  color: var(--color-primary);
+}
+
+.strategy-card .strategy-content {
+  font-size: var(--font-size-sm);
+  line-height: 1.7;
+}
+
+/* --- Strategy Timeline / Roadmap --- */
+.strategy-timeline {
+  position: relative;
+  padding: var(--spacing-xl) 0;
+  margin: var(--spacing-xl) 0;
+}
+
+.strategy-timeline::before {
+  content: '';
+  position: absolute;
+  left: 24px;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(to bottom, var(--color-primary), var(--color-secondary));
+  border-radius: 2px;
+}
+
+.timeline-item {
+  position: relative;
+  padding-left: var(--spacing-3xl);
+  margin-bottom: var(--spacing-xl);
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: 16px;
+  top: 4px;
+  width: 20px;
+  height: 20px;
+  background: var(--color-white);
+  border: 3px solid var(--color-primary);
+  border-radius: 50%;
+  z-index: 1;
+}
+
+.timeline-item.completed::before {
+  background: var(--color-success);
+  border-color: var(--color-success);
+}
+
+.timeline-item.in-progress::before {
+  background: var(--color-secondary);
+  border-color: var(--color-secondary);
+  box-shadow: 0 0 0 4px rgba(245,166,35,0.2);
+}
+
+.timeline-item .timeline-phase {
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--color-primary);
+  margin-bottom: var(--spacing-xs);
+}
+
+.timeline-item .timeline-title {
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  color: var(--color-dark);
+  margin-bottom: var(--spacing-xs);
+}
+
+.timeline-item .timeline-desc {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  line-height: 1.7;
+}
+
+.timeline-item .timeline-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-sm);
+}
+
+.timeline-item .timeline-tag {
+  display: inline-block;
+  background: var(--color-light);
+  color: var(--color-dark-light);
+  font-size: var(--font-size-xs);
+  padding: 2px 10px;
+  border-radius: 12px;
+}
+
+/* --- Stat Comparison --- */
+.stat-comparison {
+  display: flex;
+  align-items: stretch;
+  gap: var(--spacing-md);
+  margin: var(--spacing-lg) 0;
+}
+
+.stat-comparison .stat-block {
+  flex: 1;
+  background: var(--color-white);
+  border-radius: var(--border-radius);
+  padding: var(--spacing-lg);
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--color-light);
+}
+
+.stat-comparison .stat-block .stat-label {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: var(--spacing-sm);
+}
+
+.stat-comparison .stat-block .stat-value {
+  font-size: var(--font-size-2xl);
+  font-weight: 800;
+  color: var(--color-dark);
+}
+
+.stat-comparison .stat-vs {
+  display: flex;
+  align-items: center;
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  color: var(--color-text-muted);
+}
+
+/* --- Opportunities & Risks Side-by-Side --- */
+.dual-panel {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-lg);
+  margin: var(--spacing-lg) 0;
+}
+
+.dual-panel .panel {
+  border-radius: var(--border-radius);
+  padding: var(--spacing-lg);
+}
+
+.dual-panel .panel.opportunities {
+  background: rgba(74,144,226,0.05);
+  border: 1px solid rgba(74,144,226,0.2);
+}
+
+.dual-panel .panel.risks {
+  background: rgba(208,2,27,0.04);
+  border: 1px solid rgba(208,2,27,0.15);
+}
+
+.dual-panel .panel-title {
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  margin-bottom: var(--spacing-md);
+}
+
+.dual-panel .panel.opportunities .panel-title { color: var(--color-primary); }
+.dual-panel .panel.risks .panel-title { color: var(--color-danger); }
+
+.dual-panel .panel ul {
+  list-style: none;
+  padding: 0;
+}
+
+.dual-panel .panel li {
+  padding: var(--spacing-sm) 0;
+  padding-left: var(--spacing-lg);
+  position: relative;
+  font-size: var(--font-size-sm);
+  line-height: 1.6;
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+.dual-panel .panel li:last-child {
+  border-bottom: none;
+}
+
+.dual-panel .panel li::before {
+  position: absolute;
+  left: 0;
+  top: var(--spacing-sm);
+}
+
+.dual-panel .panel.opportunities li::before { content: '\25B2'; color: var(--color-primary); font-size: 10px; }
+.dual-panel .panel.risks li::before { content: '\25BC'; color: var(--color-danger); font-size: 10px; }
+
+/* --- Recommendation Box --- */
+.recommendation-box {
+  background: linear-gradient(135deg, var(--color-dark) 0%, var(--color-dark-light) 100%);
+  color: var(--color-white);
+  border-radius: var(--border-radius);
+  padding: var(--spacing-xl);
+  margin: var(--spacing-xl) 0;
+}
+
+.recommendation-box .rec-label {
+  font-size: var(--font-size-xs);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  opacity: 0.7;
+  margin-bottom: var(--spacing-sm);
+}
+
+.recommendation-box .rec-title {
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  margin-bottom: var(--spacing-md);
+}
+
+.recommendation-box .rec-content {
+  font-size: var(--font-size-base);
+  line-height: 1.8;
+  opacity: 0.9;
+}
+
+/* --- Quick Navigation --- */
+.quick-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-xl);
+  padding-top: var(--spacing-lg);
+  border-top: 1px solid rgba(74,144,226,0.2);
+}
+
+.quick-nav a {
+  display: inline-block;
+  padding: var(--spacing-sm) var(--spacing-md);
+  background: var(--color-white);
+  border: 1px solid var(--color-light-dark);
+  border-radius: var(--border-radius-sm);
+  font-size: var(--font-size-xs);
+  color: var(--color-dark-light);
+  transition: all 0.2s;
+}
+
+.quick-nav a:hover {
+  background: var(--color-primary);
+  color: var(--color-white);
+  border-color: var(--color-primary);
+  text-decoration: none;
+}
+
+/* --- Appendix --- */
+.appendix-section {
+  margin-top: var(--spacing-3xl);
+  padding-top: var(--spacing-xl);
+  border-top: 2px solid var(--color-light);
+}
+
+.appendix-section h2 {
+  font-size: var(--font-size-xl);
+  color: var(--color-dark);
+  margin-bottom: var(--spacing-lg);
+}
+
+/* --- Bullet List (findings) --- */
+.findings-list {
+  list-style: none;
+  padding: 0;
+}
+
+.findings-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-md);
+  padding: var(--spacing-md) 0;
+  border-bottom: 1px solid var(--color-light);
+  font-size: var(--font-size-sm);
+  line-height: 1.7;
+}
+
+.findings-list li:last-child {
+  border-bottom: none;
+}
+
+.findings-list li .finding-icon {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: var(--font-size-xs);
+}
+
+.findings-list li .finding-icon.positive {
+  background: rgba(126,211,33,0.15);
+  color: var(--color-success);
+}
+
+.findings-list li .finding-icon.negative {
+  background: rgba(208,2,27,0.1);
+  color: var(--color-danger);
+}
+
+.findings-list li .finding-icon.neutral {
+  background: rgba(74,144,226,0.1);
+  color: var(--color-primary);
+}
+
+/* ============================================================
+   Print Styles
+   ============================================================ */
+@media print {
+  body {
+    font-size: 11pt;
+    color: #000;
+    background: #fff;
+  }
+
+  .cover-page {
+    min-height: auto;
+    page-break-after: always;
+    background: var(--color-dark) !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .toc-section {
+    page-break-after: always;
+  }
+
+  .executive-summary {
+    page-break-after: always;
+  }
+
+  .report-section {
+    page-break-before: auto;
+  }
+
+  .chart-container,
+  .swot-matrix,
+  .data-table-wrapper,
+  .insight-box,
+  .key-finding,
+  .metric-card {
+    break-inside: avoid;
+  }
+
+  .quick-nav {
+    display: none;
+  }
+
+  a {
+    color: #000;
+    text-decoration: underline;
+  }
+
+  .metric-card:hover,
+  .data-table tbody tr:hover {
+    transform: none;
+    box-shadow: none;
+    background: inherit;
+  }
+}
+
+/* ============================================================
+   Responsive (mobile)
+   ============================================================ */
+@media (max-width: 768px) {
+  html {
+    font-size: 14px;
+  }
+
+  .report-container {
+    padding: var(--spacing-md);
+  }
+
+  .cover-page {
+    padding: var(--spacing-xl) var(--spacing-md);
+  }
+
+  .cover-page .cover-meta {
+    flex-direction: column;
+    gap: var(--spacing-sm);
+  }
+
+  .metric-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .metrics-strip {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .swot-matrix {
+    grid-template-columns: 1fr;
+  }
+
+  .swot-strategies .strategy-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dual-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .chart-container {
+    padding: var(--spacing-md);
+  }
+
+  .stat-comparison {
+    flex-direction: column;
+  }
+
+  .stat-comparison .stat-vs {
+    justify-content: center;
+  }
+
+  .section-number {
+    font-size: var(--font-size-2xl);
+  }
+
+  .section-title {
+    font-size: var(--font-size-lg);
+  }
+
+  .data-table {
+    font-size: var(--font-size-xs);
+  }
+
+  .data-table thead th,
+  .data-table tbody td {
+    padding: var(--spacing-sm);
+  }
+}
+
+/* Radar Chart Container */
+.chart-container-radar {
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+/* Funnel Chart Container */
+.chart-container-funnel {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Waterfall Chart Container */
+.chart-container-waterfall {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+  </style>
+</head>
+<body>
+
+  <header class="cover-page" role="banner">
+    <span class="report-badge">Internal Publishing Insight Report</span>
+    <h1 class="game-name">[REDACTED]</h1>
+    <p class="report-title">사업 분석 &amp; NUG 반면교사 인사이트 리포트</p>
+    <div class="cover-meta">
+      <span>2026-07-15</span>
+      <span>PC · PS5 · Xbox Series</span>
+      <span>Roguelite Action</span>
+      <span>사내 공유용 (내부 수치 포함)</span>
+    </div>
+  </header>
+
+  <nav class="toc-section" role="navigation" aria-label="목차">
+    <h2>목차</h2>
+    <ol class="toc-list">
+      <li><a href="#glossary"><span class="toc-title">먼저 읽기: 핵심 용어 해설</span></a></li>
+      <li><a href="#executive-summary"><span class="toc-title">Executive Summary</span></a></li>
+      <li><a href="#section-1"><span class="toc-title">게임 개요 &amp; 타임라인</span></a></li>
+      <li><a href="#section-2"><span class="toc-title">판매 실적 분석 (내부 데이터)</span></a></li>
+      <li><a href="#section-3"><span class="toc-title">퍼널 진단: 인지 → 위시리스트 → 전환</span></a></li>
+      <li><a href="#section-4"><span class="toc-title">품질–판매 괴리 분석</span></a></li>
+      <li><a href="#section-5"><span class="toc-title">유저 센티먼트 심층 분석 (리뷰 359건 전수)</span></a></li>
+      <li><a href="#section-6"><span class="toc-title">실패 원인 구조 분석 (2축 · 6 Layers)</span></a></li>
+      <li><a href="#section-7"><span class="toc-title">로그라이트 장르의 법칙 (외부 리서치)</span></a></li>
+      <li><a href="#section-8"><span class="toc-title">NUG 적용 인사이트 &amp; 게이트 체크리스트</span></a></li>
+      <li><a href="#section-9"><span class="toc-title">데이터 신뢰도 &amp; 한계</span></a></li>
+      <li><a href="#appendix"><span class="toc-title">Appendix: 출처</span></a></li>
+    </ol>
+  </nav>
+
+  <section class="report-container" id="glossary" aria-label="용어 해설">
+    <div class="section-header">
+      <span class="section-number">0</span>
+      <div>
+        <h2 class="section-title">먼저 읽기: 핵심 용어 해설</h2>
+        <p class="section-subtitle">이 리포트에 반복 등장하는 지표·용어 — 여기만 읽으면 본문이 그대로 읽힙니다</p>
+      </div>
+    </div>
+    <div class="data-table-wrapper">
+      <table class="data-table">
+        <thead><tr><th>용어</th><th>쉬운 설명</th><th>이 리포트에서 왜 중요한가</th></tr></thead>
+        <tbody>
+          <tr><td><strong>비보조 인지도<br>(Unaided Awareness)</strong></td><td>설문에서 아무 힌트 없이 "요즘 아는/기대되는 게임을 말해보세요"라고 물었을 때 해당 게임을 스스로 언급하는 응답자 비율</td><td>Redacted는 출시 전 기간 내내 <strong>0.0%</strong> — 자발적으로 이 게임을 기억하는 소비자가 사실상 없었다는 뜻. 본 리포트가 말하는 "인지도 부재"의 근거</td></tr>
+          <tr><td><strong>보조 인지도<br>(Aided Awareness)</strong></td><td>게임 이름·이미지를 보여주고 "들어본 적 있나요?"라고 물었을 때 "예"라고 답한 비율</td><td>18~19%로 목표에 근접 — 보여주면 알아보는 사람은 있었으나, 스스로 떠올리는 사람이 없었음</td></tr>
+          <tr><td><strong>구매 의향<br>(Purchase Intent)</strong></td><td>게임을 인지한 사람 중 "살 생각이 있다"고 답한 비율</td><td>목표(7.6%)를 넘는 10.7~11.1% — <strong>"알기만 하면 사고 싶어지는" 게임</strong>이었다는 것. 제품이 아니라 노출이 문제였다는 핵심 증거</td></tr>
+          <tr><td><strong>Nielsen (닐슨)</strong></td><td>위 세 지표를 정기 설문으로 측정한 외부 브랜드 조사 업체</td><td>내부 KPI 트래킹에 주간 단위로 기록됨</td></tr>
+          <tr><td><strong>위시리스트 (Wishlist)</strong></td><td>Steam/PSN에서 유저가 "찜"해둔 수. 출시 전 수요를 보여주는 대표 선행지표</td><td>업계 통계상 <strong>출시 1주차 판매 ≈ 위시리스트 × 10~15%</strong>. Redacted는 약 2만 개로 출시 → 이 공식이 실제 판매를 거의 정확히 맞힘</td></tr>
+          <tr><td><strong>CCU (동시접속자)</strong></td><td>같은 시각에 게임을 플레이 중인 인원 수. "피크 CCU"는 그 최고치</td><td>Redacted의 Steam 피크 CCU는 168명 — 가장 붐볐던 순간에도 전 세계에서 168명이 플레이</td></tr>
+          <tr><td><strong>얼리액세스 (EA)</strong></td><td>정식 출시(1.0) 전에 미완성 버전을 먼저 판매하면서 유저 피드백으로 게임을 완성해가는 방식</td><td>Hades·Dead Cells 등 이 장르 성공작 대부분이 거친 경로. Redacted는 이 단계를 건너뛰고 완성판으로 직행</td></tr>
+          <tr><td><strong>Steam Next Fest</strong></td><td>Valve가 1년에 몇 차례 여는 온라인 데모 축제. 출시 전 게임의 데모를 유저가 무료로 플레이</td><td>참가 게임의 위시리스트가 하루 기준 중앙값 +1,364% 증가(Valve 공식 데이터). Redacted는 미참가</td></tr>
+          <tr><td><strong>바이아웃 (Buyout)</strong></td><td>Epic·Game Pass 같은 플랫폼이 <strong>고정 금액을 선지불</strong>하고 게임을 무료 배포하거나 구독에 포함시키는 계약</td><td>Redacted는 Game Pass 데이원 기회를 일정 지연으로 놓쳤고, Epic 무료 배포로 $700K를 받음 — 판매 부진 속 최대 단일 수익</td></tr>
+          <tr><td><strong>그린라이트 / GTM</strong></td><td>그린라이트 = 경영진의 공식 진행 승인. GTM(Go-to-Market) = 언제·얼마에·어떻게 알리고 팔지에 대한 시장 진입 계획</td><td>런칭 그린라이트가 발매 몇 주 전에야 나옴 → 마케팅을 준비할 시간(런웨이) 자체가 소멸</td></tr>
+          <tr><td><strong>Paid media / 오가닉</strong></td><td>Paid media = 돈을 내고 집행하는 광고(SNS·플랫폼 광고). 오가닉 = 스트리머 자발 방송, 입소문 등 비용 없이 발생하는 노출</td><td>계획된 광고비 $250K가 $75K로 축소된 채 출시 6주 뒤에 집행됨</td></tr>
+          <tr><td><strong>Low / Mid / High-case</strong></td><td>판매 예측의 보수적·기준·낙관 시나리오</td><td>실제 판매가 <strong>가장 보수적인 시나리오(low)의 57%</strong>에 그침 — 예측 자체가 과대했다는 의미</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="report-container" id="executive-summary" aria-label="경영진 요약">
+    <div class="executive-summary">
+      <h2 class="summary-title">Executive Summary</h2>
+
+      <div class="metrics-strip">
+        <div class="metric-card">
+          <div class="metric-value">$563.6K</div>
+          <div class="metric-label">누적 순매출 (22개월)</div>
+          <div class="metric-trend neutral">43,181 units</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value">82.7%</div>
+          <div class="metric-label">Steam 긍정 리뷰 (359건 전수)</div>
+          <div class="metric-trend up">Very Positive</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value">57%</div>
+          <div class="metric-label">Low-case 예측 대비 판매</div>
+          <div class="metric-trend down">High-case의 10%</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value">21%</div>
+          <div class="metric-label">프리오더 목표 달성률</div>
+          <div class="metric-trend down">3,510 / 16,750</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value">168</div>
+          <div class="metric-label">Steam 피크 CCU</div>
+          <div class="metric-trend down">2024-11-03</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value">0.0%</div>
+          <div class="metric-label">비보조 인지도 (Unaided)</div>
+          <div class="metric-trend down">'24.8~11월 전 기간</div>
+        </div>
+      </div>
+
+      <div class="key-finding">
+        <div class="finding-label">Key Finding</div>
+        <div class="finding-text">Redacted의 부진은 <strong>시장 진입 실패(주원인)</strong>와 <strong>제품 설계 약점(증폭 요인)</strong>이 겹친 결과다. 품질 평가(Steam 82.7% 긍정, Metacritic 77)는 내부 예측과 일치했으나, 소비자가 게임의 존재 자체를 모르는 상태(발표→출시 10주, 비보조 인지도 0.0%)에서 위시리스트 약 2만 개로 정가 $24.99 완성판 출시를 강행했고, 결과는 업계 공식(출시 1주차 판매 ≈ 위시리스트 × 10~15%)이 예측하는 범위 그대로였다. 여기에 리뷰 전수 분석이 드러낸 제품 측 약점 — 장르의 핵심 재미인 "성장 사이클"을 훼손한 설계(자동 난이도 상승·런 타이머·세이브 삭제) — 이 입소문과 회복 가능성마저 눌렀다.</div>
+      </div>
+
+      <ul class="findings-list">
+        <li><span class="finding-icon negative">1</span><div><strong>인지도가 유일한 병목이었다.</strong> 구매 의향(게임을 알게 된 사람 중 사겠다는 비율)은 목표를 3%p 초과(10.7~11.1% vs 7.6%)했지만, 비보조 인지도(힌트 없이 게임을 떠올리는 비율)는 0.0% — "알게 되면 사고 싶어하는데, 아무도 모르는" 상태. 가격 인하 보고서(2026-06)도 동일 진단: "품질은 우수하나 인지도가 병목".</div></li>
+        <li><span class="finding-icon negative">2</span><div><strong>거버넌스 실패가 마케팅 런웨이를 없앴다.</strong> 런칭 그린라이트는 발매 몇 주 전(9월 말, paid media 제외 조건부), 최종 마케팅 승인은 런칭 3.5주 전. 광고비(paid media)는 계획 $250K → 실집행 $75K(그마저 출시 6주 후). 6월 쇼케이스 탈락과 늦은 그린라이트로 Xbox Game Pass 데이원 진입(플랫폼이 선금을 지불하는 바이아웃 계약) 기회도 상실.</div></li>
+        <li><span class="finding-icon negative">3</span><div><strong>장르 표준 경로(무료 데모 공개 → Next Fest 데모 축제 → 얼리액세스로 커뮤니티를 키운 뒤 정식 출시)를 전부 생략했다.</strong> 외부 리서치 기준 "정식 출시(1.0) 때 판매가 다시 뛴다"는 기대는 환상(1.0 첫 30일 매출이 얼리액세스 첫 30일을 넘는 게임은 20~21%뿐)이며, Next Fest 데모는 위시리스트 +1,364%·구매 전환 +500%의 실증 효과가 있다. Redacted는 데모 없이, 얼리액세스 없이, 발표 10주 만에 $24.99 완성판으로 직행했다.</div></li>
+        <li><span class="finding-icon negative">4</span><div><strong>출시 윈도우가 최악이었다.</strong> Hades II Olympic Update(10/16) 직후 + CoD: Black Ops 6(10/25) + Dragon Age: The Veilguard(10/31)와 정면 충돌. 내부 KPI 트래킹에도 "인지도 부족 + Dragon Age/CoD 경쟁"이 부진 원인으로 반복 기록됨.</div></li>
+        <li><span class="finding-icon neutral">5</span><div><strong>실행 품질 자체는 좋았다 — 규모가 없었을 뿐.</strong> 인플루언서 캠페인은 목표 대비 콘텐츠 240%·스트림 뷰 553% 초과 달성(LIRIK 오가닉 방송 피크 20K 동접), 리뷰 63건·평균 78점(목표 초과). 작은 예산으로 KPI는 다 채웠지만 절대 규모가 입소문 임계점에 못 미쳤다.</div></li>
+        <li><span class="finding-icon negative">6</span><div><strong>제품에도 구조적 약점이 있었다 — 장르 코어 보상 사이클 훼손.</strong> 리뷰 359건 전수 분석 결과, 전체 최다 추천 리뷰가 부정(246 추천 — 긍정 최고치의 8배)이며 그 내용은 "클리어 전 자동 난이도 상승, 성장감 부재, 런 제한시간". 차별화용 장치가 로그라이트의 기본 재미(죽고→강해지고→돌파)를 역행해 이탈 사유가 됐다. 대부분 패치로 고칠 수 있는 항목이었으나, 유저가 적어 개선 동력을 잃는 악순환에 빠졌다.</div></li>
+      </ul>
+
+      <div class="dual-panel">
+        <div class="panel opportunities">
+          <div class="panel-title">NUG가 가져갈 것 (Top 3)</div>
+          <ul>
+            <li><strong>인지도 게이트 도입</strong> — 출시 승인 조건에 위시리스트 정량 기준(최소 1만+, Next Fest 진입 전 2천+)과 발표→출시 런웨이(6개월+)를 명시</li>
+            <li><strong>데모·Next Fest·EA를 디폴트 경로로</strong> — "EA 런칭이 사실상 본 런칭"이라는 실증 데이터에 맞춰 커뮤니티 빌드 우선 전략 채택</li>
+            <li><strong>보수적 판매 예측 공식 합의</strong> — Hades/Dead Cells 등 아웃라이어가 아닌 위시리스트 × 0.10~0.15(1주차) 기준으로 킥오프 시점에 비즈니스 플랜 얼라인</li>
+            <li><strong>장르 코어 보상 검증</strong> — 차별화 장치(타이머·강제 난이도 등)가 "성장 사이클"을 훼손하지 않는지 데모·플레이테스트 단계에서 정량 검증</li>
+          </ul>
+        </div>
+        <div class="panel risks">
+          <div class="panel-title">반복 시 치명적 리스크 (Top 3)</div>
+          <ul>
+            <li><strong>늦은 그린라이트 재발</strong> — 마케팅 런웨이와 퍼스트파티 기회(쇼케이스, 구독 서비스 buyout)는 되돌릴 수 없는 일정 자산</li>
+            <li><strong>"잘 만들면 팔린다" 가정</strong> — 평가 좋은 로그라이트의 디폴트 결과는 Bramble Royale(위시리스트 4.1K → 1주 703장)이며 Redacted도 같은 곡선을 그렸다</li>
+            <li><strong>장르 대작 캘린더 무시</strong> — 동일 장르 킬러 타이틀의 대형 업데이트(Hades II 사례)도 신작 출시와 동급의 경쟁 이벤트로 취급해야 함</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="insight-box">
+        <div class="insight-title">종합 평가</div>
+        <div class="insight-content">Redacted는 "좋은 게임을 만드는 것"과 "팔리는 조건을 만드는 것"이 완전히 별개의 작업임을 보여주는 교과서적 사례이며, 동시에 "좋은 평가"와 "장르 코어 충족"도 별개임을 보여준다 — 82.7% 긍정 뒤에는 장르 팬이 기대하는 성장 보상을 역행한 설계가 있었고, 그것이 가장 많은 공감을 받은 리뷰였다. NUG는 <strong>출시 전 수요 검증(위시리스트·데모 퍼널)</strong>과 <strong>장르 코어 보상 검증</strong>을 제품 품질 검증과 동일한 무게의 게이트로 운영해야 하며, 이는 개발 후반이 아니라 킥오프 시점의 비즈니스 플랜 얼라인먼트에서 시작되어야 한다.</div>
+      </div>
+    </div>
+  </section>
+
+  <main class="report-container" role="main">
+
+    <!-- ================= Section 1 ================= -->
+    <section class="report-section" id="section-1">
+      <div class="section-header">
+        <span class="section-number">01</span>
+        <div>
+          <h2 class="section-title">게임 개요 &amp; 타임라인</h2>
+          <p class="section-subtitle">Project Birdseye → [REDACTED] : 컨셉에서 가격 영구 인하 추진까지</p>
+        </div>
+      </div>
+
+      <div class="data-table-wrapper">
+        <table class="data-table">
+          <thead><tr><th>항목</th><th>내용</th></tr></thead>
+          <tbody>
+            <tr><td>타이틀</td><td>[REDACTED] (내부 코드명 Project Birdseye)</td></tr>
+            <tr><td>개발 / 퍼블리싱</td><td>Striking Distance Studios (핵심 25명 규모) / KRAFTON</td></tr>
+            <tr><td>장르</td><td>로그라이트 액션 (The Callisto Protocol IP 스핀오프, 코믹북 아트스타일)</td></tr>
+            <tr><td>플랫폼</td><td>Steam · Epic Games Store · PS5 · Xbox Series</td></tr>
+            <tr><td>출시</td><td>2024-10-28 얼리 언락 → 2024-10-31 공식 출시 (할로윈 포지셔닝)</td></tr>
+            <tr><td>가격</td><td>$24.99 → 2026-06 $9.99 영구 인하 추진 중 (2주년 앵커링안)</td></tr>
+            <tr><td>개발 목표</td><td>① 장르 내 break-even 게임 신속 개발 ② TCP 후속작 구상 동안 핵심 팀 유지 ③ TCP IP 오디언스 확장</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="strategy-timeline">
+        <div class="timeline-item completed">
+          <div class="timeline-phase">2023-05</div>
+          <div class="timeline-title">개발 그린라이트</div>
+          <div class="timeline-desc">컨셉→출시 17개월의 압축 일정 시작. 킥오프 시점에 스튜디오·HQ·퍼블리싱 간 비즈니스 목표 얼라인 미흡 (포스트모템 1순위 교훈).</div>
+        </div>
+        <div class="timeline-item completed">
+          <div class="timeline-phase">2024-03 ~ 06</div>
+          <div class="timeline-title">컨셉 공개 → 퍼스트파티 쇼케이스 탈락</div>
+          <div class="timeline-desc">PlayStation/Xbox 6월 쇼케이스 미채택. 늦은 그린라이트로 Xbox Game Pass Q3 데이원 진입 실패 — 상당한 buyout 수익 상실.</div>
+        </div>
+        <div class="timeline-item completed">
+          <div class="timeline-phase">2024-08-22</div>
+          <div class="timeline-title">Gamescom 발표 + 프리오더 개시</div>
+          <div class="timeline-desc">발표→출시 10주의 초단기 캠페인. 발표 직후 Aided Awareness/Purchase Intent 목표 초과했으나, HQ 그린라이트 대기 지시로 모멘텀 급락. GTM 전략은 총 6차례 대규모 수정.</div>
+        </div>
+        <div class="timeline-item completed">
+          <div class="timeline-phase">2024-09 말</div>
+          <div class="timeline-title">조건부 런칭 그린라이트</div>
+          <div class="timeline-desc">발매 몇 주 전에야 발급, 그마저 광고비(paid media) 집행 제외 조건. 최종 마케팅 전략 승인은 런칭 3.5주 전. 같은 달 수익성 달성 불가 판정 → 핵심 목표(OKR)를 매출에서 플레이어 확보(2024년 말 25만 명)로 전환.</div>
+        </div>
+        <div class="timeline-item completed">
+          <div class="timeline-phase">2024-10-28 / 10-31</div>
+          <div class="timeline-title">출시 — Hades II 업데이트·CoD BO6·Veilguard와 충돌</div>
+          <div class="timeline-desc">24시간 얼리 언락 총 플레이어 3,068명. Steam 피크 CCU 168 (11/3). 리뷰는 목표 부합(글로벌 63건, 평균 78점).</div>
+        </div>
+        <div class="timeline-item completed">
+          <div class="timeline-phase">2024-12</div>
+          <div class="timeline-title">홀리데이 프로모션 + EGS 무료 배포 (12/30)</div>
+          <div class="timeline-desc">소액 paid media($75K, 12/12~1/1)와 할인으로 Steam +117%·PS +128%. EGS buyout $700K, 714만 장이 유저 라이브러리 인입. CY2024 총 플레이어 125K (목표 25만의 50%).</div>
+        </div>
+        <div class="timeline-item completed">
+          <div class="timeline-phase">2025-02</div>
+          <div class="timeline-title">Striking Distance 대규모 감원</div>
+          <div class="timeline-desc">외신 기준 "개발진 대부분 해고" 증언. 이후 대규모 콘텐츠 업데이트·로드맵 부재 — 로그라이트의 롱테일 회복 경로(업데이트+세일 반등) 차단.</div>
+        </div>
+        <div class="timeline-item in-progress">
+          <div class="timeline-phase">2026-06 ~</div>
+          <div class="timeline-title">$9.99 영구 가격 인하 추진 (현재)</div>
+          <div class="timeline-desc">누적 순매출 $563.6K에서 월 $3K 미만으로 감쇠. 잔존 수요 마지막 흡수 + 반응 데이터로 서비스 종료 여부 판단 목적. 2주년(10월) 마일스톤 앵커링으로 반발(backlash) 최소화안 논의 중. 센티먼트 근거(82.7% 긍정 + 가성비 테마 긍정률 92% + Steam Deck 호평 58건)는 저가 재발굴 전략의 타당성을 지지.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Section 2 ================= -->
+    <section class="report-section" id="section-2">
+      <div class="section-header">
+        <span class="section-number">02</span>
+        <div>
+          <h2 class="section-title">판매 실적 분석 (내부 데이터)</h2>
+          <p class="section-subtitle">22개월 누적: 43,181 units / 순매출 $563.6K — 표준 감쇠 곡선</p>
+        </div>
+      </div>
+
+      <div class="chart-container">
+        <div class="chart-title">월별 판매량 &amp; 순매출 추이 (2024-08 ~ 2026-05)</div>
+        <div class="chart-subtitle">출처: 가격 영구 할인 보고서 (Confluence, 내부 A등급)</div>
+        <canvas id="monthlyChart" height="320"></canvas>
+        <div class="chart-insights">
+          <ul>
+            <li>정점은 출시 다음 달인 2024-11 (10,949 units / 순매출 $148.2K) — 이후 특별한 반등 없이 감쇠. 출시 첫 3개월(10~12월)이 누적 판매의 57%, 누적 순매출의 58%를 차지.</li>
+            <li>2025-04(+세일), 2025-06, 2025-10의 소폭 반등은 모두 할인 이벤트 구간 — 콘텐츠 업데이트가 없어 할인 외 반등 트리거 부재.</li>
+            <li>최근월(2026-05) 186 units / $2,849 (MoM −42.5%) — 현행 유지 시 잔존 수요 소진 단계.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="chart-container">
+        <div class="chart-title">예측 대비 실적 달성률</div>
+        <div class="chart-subtitle">출처: Publishing Postmortem (2025-01) — 스튜디오 초기 예측은 Hades/Dead Cells 등 아웃라이어에 과대 의존</div>
+        <canvas id="forecastChart" height="260"></canvas>
+        <div class="chart-insights">
+          <ul>
+            <li>Unit 판매는 low-case의 57%, mid-case의 24%, high-case의 10%. EGS buyout $700K 포함 시에도 mid-case의 59.5% — "개발+퍼블리싱 비용 회수 가능성 거의 없음" (포스트모템 원문).</li>
+            <li>예측 실패의 본질: 장르 중앙값이 아닌 최상위 성공작을 기준선으로 삼음 + $29.99 SRP 과대평가(실제 $24.99 출시).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="data-table-wrapper">
+        <table class="data-table">
+          <thead><tr><th>지표</th><th>수치</th><th>비고</th></tr></thead>
+          <tbody>
+            <tr><td>누적 판매 (22개월, 전 플랫폼)</td><td>43,181 units / 매출총액 $912.7K / 순매출 $563.6K</td><td>가중평균단가 ~$21, 환불 1,783건</td></tr>
+            <tr><td>최근 12개월</td><td>6,957 units / 순매출 $91.2K</td><td>월평균 $7.6K</td></tr>
+            <tr><td>Steam 소유자 추정 (외부)</td><td>Gamalytic ~12.7K / PlayTracker ~19.6K</td><td>외부 B~C등급, 내부 수치와 정합</td></tr>
+            <tr><td>CY2024 총 플레이어</td><td>125,000명 (목표 250K의 50%)</td><td>EGS 무료 배포 714만 장 인입 별도</td></tr>
+            <tr><td>홀리데이 프로모션 효과</td><td>Steam +117% / PS +128%</td><td>소액 paid media + 할인 결합</td></tr>
+            <tr class="highlight-row"><td>피크 CCU (Steam)</td><td>168명 (2024-11-03)</td><td>본편 TCP 피크 17,580명의 1% 미만</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="insight-box warning">
+        <div class="insight-title">해석: "매출 문제"가 아니라 "모수 문제"</div>
+        <div class="insight-content">구매자의 평균 지불 단가(~$21)와 환불률(약 4%)은 정상 범위다. 문제는 유입 모수 자체가 형성되지 않은 것 — 아래 퍼널 진단에서 보듯, 위시리스트 약 2만 개는 이 판매 곡선을 거의 정확히 예언하고 있었다.</div>
+      </div>
+    </section>
+
+    <!-- ================= Section 3 ================= -->
+    <section class="report-section" id="section-3">
+      <div class="section-header">
+        <span class="section-number">03</span>
+        <div>
+          <h2 class="section-title">퍼널 진단: 인지 → 위시리스트 → 전환</h2>
+          <p class="section-subtitle">"알게 되면 사고 싶어하는데, 아무도 모른다"</p>
+        </div>
+      </div>
+
+      <div class="data-table-wrapper">
+        <table class="data-table">
+          <thead><tr><th>퍼널 단계</th><th>목표</th><th>실적</th><th>판정</th></tr></thead>
+          <tbody>
+            <tr><td>비보조 인지도 — 힌트 없이 게임을 떠올리는 비율 (Nielsen 설문)</td><td>—</td><td><span class="value-negative">0.0% (2024-08~11 전 기간)</span></td><td class="value-negative">퍼널 최상단 붕괴</td></tr>
+            <tr><td>보조 인지도 — 이름을 보여주면 안다고 답한 비율</td><td>19.6%</td><td>18.6~19.5%</td><td>근접 (보여주면 알아봄)</td></tr>
+            <tr><td>구매 의향 — 인지자 중 구매 의사 비율</td><td>7.6%</td><td><span class="value-positive">10.7~11.1% (+3%p 초과)</span></td><td class="value-positive">제품 매력 검증됨</td></tr>
+            <tr><td>위시리스트 (런칭 전후)</td><td>—</td><td>PS5 ~10,502 / Steam ~9,636 (합산 ~20K)</td><td class="value-negative">장르 최소 권장선 수준</td></tr>
+            <tr class="highlight-row"><td>프리오더</td><td>16,750</td><td><span class="value-negative">3,510 (21%)</span></td><td class="value-negative">전환 모수 부족 확정</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="chart-container">
+        <div class="chart-title">프리오더: 목표 vs 실적 (플랫폼별)</div>
+        <div class="chart-subtitle">출처: Publishing Postmortem — 프리오더 기간 2024-08-22 ~ 10-31 (PS5는 9/25부터)</div>
+        <canvas id="preorderChart" height="260"></canvas>
+        <div class="chart-insights">
+          <ul>
+            <li>전 플랫폼 공히 목표의 9~25% 수준 — 특정 플랫폼 문제가 아닌 전면적 인지 부족.</li>
+            <li>런칭 직전 마케팅·크리에이터 캠페인이 돌기 시작하자 10/19~26 +189%, 10/26~30 +623% 급증 — 노출이 생기면 구매가 따라온다는 방증이나, 너무 늦었음.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="chart-container">
+        <div class="chart-title">위시리스트가 예언한 결과: 장르 벤치마크 시뮬레이션</div>
+        <div class="chart-subtitle">GameDiscoverCo 전환 벤치마크(1주차 = 위시리스트 × 0.10~0.15, $10 초과 게임은 0.10x) 적용</div>
+        <canvas id="wishlistChart" height="260"></canvas>
+        <div class="chart-insights">
+          <ul>
+            <li>위시리스트 합산 ~20K × 0.10~0.15 = 1주차 예상 2,000~3,000장. 실제 출시월(2024-10) 판매 5,464장(프리오더 포함, 전 플랫폼)은 벤치마크 상단 부근 — <strong>결과는 출시 전에 이미 예측 가능했다.</strong></li>
+            <li>Zukowski 실무 기준 "유의미한 런칭 = 위시리스트 최소 10,000+"에 Steam 단독(9.6K)으로는 미달.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="insight-box danger">
+        <div class="insight-title">핵심 진단</div>
+        <div class="insight-content">퍼널의 하단(관심→구매 의향)은 건강했고 상단(인지)만 비어 있었다. 이는 마케팅 예산·런웨이 문제이지 제품 문제가 아니다. 실제 집행된 마케팅은 프리런치 $6K / 런치 $3K / 포스트런치 $32.6K (인플루언서 $60K 별도) — 계획된 paid media $250K는 $75K로 축소된 채 출시 6주 후에야 집행됐다. <strong>NUG 교훈: 위시리스트 수치는 출시 결과의 선행지표다. 목표 미달 시 출시 연기·전략 전환을 강제하는 게이트로 써야 한다.</strong></div>
+      </div>
+    </section>
+
+    <!-- ================= Section 4 ================= -->
+    <section class="report-section" id="section-4">
+      <div class="section-header">
+        <span class="section-number">04</span>
+        <div>
+          <h2 class="section-title">품질–판매 괴리 분석</h2>
+          <p class="section-subtitle">평가·실행 KPI는 목표 달성, 규모만 부재</p>
+        </div>
+      </div>
+
+      <div class="data-table-wrapper">
+        <table class="data-table">
+          <thead><tr><th>영역</th><th>지표</th><th>실적</th><th>목표 대비</th></tr></thead>
+          <tbody>
+            <tr><td rowspan="3">평가</td><td>Steam 유저 리뷰</td><td>359건 전수 기준 82.7% 긍정 (297/62, Very Positive)</td><td class="value-positive">내부 예측(88/100)과 일치</td></tr>
+            <tr><td>Metacritic / OpenCritic</td><td>PC 77 · PS5 74 / 75점 (추천 73%)</td><td class="value-positive">출시 전 모의 리뷰 예측(77)과 일치</td></tr>
+            <tr><td>글로벌 리뷰 확보</td><td>63건, 평균 78점, Press Sentiment 98% Pos/Neu</td><td class="value-positive">목표 50건 초과</td></tr>
+            <tr><td rowspan="3">인플루언서</td><td>콘텐츠 수 / 방송 시간</td><td>36건 / 50시간</td><td class="value-positive">240% / 166%</td></tr>
+            <tr><td>스트림 뷰</td><td>414K</td><td class="value-positive">553%</td></tr>
+            <tr><td>VOD 임프레션 / 시청시간</td><td>124K / 156K</td><td class="value-negative">71% / 63%</td></tr>
+            <tr><td rowspan="2">노출</td><td>Press Impressions</td><td>5.96억</td><td class="value-positive">140%</td></tr>
+            <tr><td>소셜 임프레션</td><td>628K</td><td class="value-positive">357%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="insight-box success">
+        <div class="insight-title">잘 작동한 것: 방송 전환력의 증거</div>
+        <div class="insight-content">LIRIK(팔로워 298만)의 오가닉 방송은 평균 동접 16,526 / 피크 20,121 / VOD 32만 뷰를 기록 — Twitch 게임 전체 피크(20,128)와 거의 일치한다. 즉 이 게임의 방송 노출은 사실상 스트리머 1명이 만든 것. 로그라이트 장르에서 소수 핵심 크리에이터의 파급력이 물량 캠페인을 압도한다는 외부 리서치(7장)와 정확히 부합한다.</div>
+      </div>
+
+      <div class="insight-box warning">
+        <div class="insight-title">긍정 82.7% 이면의 유보 신호</div>
+        <div class="insight-content">평단 유보점은 <strong>반복성, 과한 그라인드, "Hades 하위호환" 인식</strong>(GameSpot 60점: "Hades 1·2가 존재하는 한 추천 어려움")으로 수렴한다. 이것이 단순 아쉬움이 아니라 장르 코어 보상 구조의 문제였음은 다음 장의 리뷰 359건 전수 분석에서 정량적으로 확인된다.</div>
+      </div>
+    </section>
+
+    <!-- ================= Section 5 ================= -->
+    <section class="report-section" id="section-5">
+      <div class="section-header">
+        <span class="section-number">05</span>
+        <div>
+          <h2 class="section-title">유저 센티먼트 심층 분석</h2>
+          <p class="section-subtitle">Steam 리뷰 359건 전수(2024.10~2026.07) + OpenCritic 22개 매체 + 커뮤니티 교차 분석</p>
+        </div>
+      </div>
+
+      <div class="metrics-strip">
+        <div class="metric-card">
+          <div class="metric-value">82.7%</div>
+          <div class="metric-label">Steam 긍정률 (전수)</div>
+          <div class="metric-trend up">긍정 297 / 부정 62</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value">246</div>
+          <div class="metric-label">최다 추천 리뷰 = 부정</div>
+          <div class="metric-trend down">긍정 최고(29)의 8배</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value">101 : 21</div>
+          <div class="metric-label">Hades 비교 (긍정:부정)</div>
+          <div class="metric-trend neutral">양날의 검</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value">75%</div>
+          <div class="metric-label">영어 리뷰 비중</div>
+          <div class="metric-trend neutral">한국어 9건 · 18개 언어</div>
+        </div>
+      </div>
+
+      <div class="chart-container">
+        <div class="chart-title">평가 소스별 스코어 비교</div>
+        <div class="chart-subtitle">유저와 평단의 방향성 일치 — 출처: 센티먼트 전수 조사</div>
+        <canvas id="scoresChart" height="220"></canvas>
+        <div class="chart-insights">
+          <ul>
+            <li>Steam 긍정률 82.7%("Very Positive")와 OpenCritic 75점("Strong", 추천 73%)이 같은 방향 — 유저·평단 모두 "잘 만든 게임"으로 수렴.</li>
+            <li>단 OpenCritic 퍼센타일 63(상위 37%)이 말해주듯 "장르 안에서 특출난 게임"까지는 아니었음 — Top-Heavy 시장에서 이 갭이 치명적.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="chart-container">
+        <div class="chart-title">월별 리뷰 유입 (긍정 vs 부정)</div>
+        <div class="chart-subtitle">리뷰 유입 곡선 = 유저 관심도 곡선 — 출처: 센티먼트 전수 조사 (Steam 공식 리뷰 API)</div>
+        <canvas id="reviewTimelineChart" height="260"></canvas>
+        <div class="chart-insights">
+          <ul>
+            <li>리뷰의 대부분이 출시 첫 3개월(2024.10~12)에 집중 — 24.11 정점(117건) 후 2025년부터 월 10건 미만으로 급락. 판매 곡선(2장)과 동일한 "롱테일 실패" 패턴.</li>
+            <li>유입 급감의 원인은 부정 여론 확산이 아니라 <strong>신규 유저 유입 자체의 정지</strong> — 긍정률은 전 기간 대체로 유지.</li>
+            <li>2026.06~07 소폭 반등(9+6건)은 -60% $9.99 할인 유입 — 부정 비중이 다소 올라감(할인·번들 유저의 기대치 차이 추정).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="chart-container">
+        <div class="chart-title">테마별 언급 수 (긍정 리뷰 vs 부정 리뷰)</div>
+        <div class="chart-subtitle">359건 리뷰 텍스트의 주제 분류 — 출처: 센티먼트 전수 조사</div>
+        <canvas id="themeChart" height="320"></canvas>
+        <div class="chart-insights">
+          <ul>
+            <li>"재미있다"(124:15)와 "Hades 비교"(101:21)가 압도적 — 다만 Hades 비교는 "하데스 못 붙잡은 사람을 위한 하데스"(긍정)와 "결국 아류"(부정)가 공존하는 양날의 검.</li>
+            <li>부정 부담이 큰 테마: <strong>버그/성능 36% · 반복성/콘텐츠 부족 33% · 난이도(과도) 28%</strong> — 언급 리뷰 중 비추천 비율.</li>
+            <li>긍정이 압도하는 테마: 사운드트랙 93% · 가격/가성비 92% · Callisto 세계관 연계 92% · 스토리 89% — 아트·사운드·가성비는 확실한 자산.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="dual-panel">
+        <div class="panel risks">
+          <div class="panel-title">부정 부담이 큰 테마 (언급 리뷰 중 비추천 비율)</div>
+          <ul>
+            <li><strong>버그 / 성능 — 36%</strong>: 부정 전환 확률이 가장 높은 테마</li>
+            <li><strong>반복성 / 콘텐츠 부족 — 33%</strong>: "런마다 거의 똑같다", Rival 변주 부족</li>
+            <li><strong>난이도(과도) — 28%</strong>: 자동 난이도 상승·세이브 삭제·타이머</li>
+            <li><strong>조준 / 조작(키마) — 13%</strong>: PC 조작감, 패치로 일부 개선됨</li>
+          </ul>
+        </div>
+        <div class="panel opportunities">
+          <div class="panel-title">긍정이 압도하는 테마 (언급 리뷰 중 추천 비율)</div>
+          <ul>
+            <li><strong>사운드트랙 / 음악 — 93%</strong>: 펑크 OST가 최고 자산</li>
+            <li><strong>가격 / 가성비 — 92%</strong>: "가성비 좋은 Hades형 로그라이크" — $9.99 재발굴 논리의 근거</li>
+            <li><strong>Callisto 세계관 연계 — 92%</strong>: IP 재해석에 팬 호응 (구매자 한정)</li>
+            <li><strong>스토리 / 캐릭터 — 89%</strong>: 유머·캐릭터성 호평</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="chart-container">
+        <div class="chart-title">언어별 리뷰 분포 (상위 10)</div>
+        <div class="chart-subtitle">서구권 중심 소비 — 출처: 센티먼트 전수 조사</div>
+        <canvas id="langChart" height="260"></canvas>
+        <div class="chart-insights">
+          <ul>
+            <li>영어 270건(75%) 중심, 한국어는 9건에 불과 — 아시아 시장 미도달.</li>
+            <li>중국어(간체) 리뷰에는 <strong>난이도·수치 밸런스·"진행 실패 시 세이브 삭제" 메커니즘</strong>에 대한 불만이 집중 — 지역별 난이도 수용성 차이의 신호.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="data-table-wrapper">
+        <table class="data-table">
+          <thead><tr><th>언어권 (리뷰 수)</th><th>정성 특징</th></tr></thead>
+          <tbody>
+            <tr><td>영어권 (270)</td><td>"Hades를 못 붙잡은 사람을 위한 Hades" 프레임, 액션·아트 호평. 단 <strong>최다 추천 부정 리뷰(246, 강제 난이도 상승 비판)도 영어권</strong></td></tr>
+            <tr><td>러시아어 (23)</td><td>할인 유입 다수, 대체로 호의적</td></tr>
+            <tr><td>중국어 간체 (16)</td><td>난이도·수치 밸런스·저장 삭제에 대한 <strong>최다 불만 집중</strong> — 아시아 난이도 수용성 리스크</td></tr>
+            <tr><td>한국어 (9)</td><td>"하데스+보더랜드 감성" 긍정, 키마 조준·조작 지적. 표본 자체가 9건 = 한국 시장 미도달</td></tr>
+            <tr><td>일본어 (2)</td><td>"결국 Hades" 인식 강함 (양가적)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 style="margin:24px 0 8px;">대표 리뷰 (추천순)</h3>
+      <div class="dual-panel">
+        <div class="panel risks">
+          <div class="panel-title">부정 — 무엇이 유저를 떠나게 했나</div>
+          <ul>
+            <li><strong>[추천 246 · 전체 최다]</strong> "플레이할수록 나빠지는 첫 게임. 클리어를 한 번도 못했는데 난이도가 자동으로 오르고, 강해지는 느낌이 전혀 없다. 런에 제한시간까지 — 완전한 재앙."</li>
+            <li><strong>[추천 41]</strong> "NPC 초상화·자막이 화면 절반을 10초씩 가려 투사체가 안 보인다. 이것 때문에 수없이 죽었다. (게임 자체는 Hades보다 좋아하는데도.)"</li>
+            <li><strong>[추천 33]</strong> "런마다 거의 똑같고, Rival 같은 핵심 아이디어가 변주를 충분히 못 만든다. Hades에서 복붙된 업그레이드 시스템."</li>
+            <li><strong>[추천 32]</strong> "코어 전투는 훌륭한데 로그라이트로서는 아니다. 3종 화폐 그라인드 — 성장·학습이 아니라 기본 해금을 위한 반복 루프에 갇힌 느낌."</li>
+            <li><strong>[추천 34 · 중국어]</strong> "13시간에도 탈출 성공 못 함. 밸런스 엉망, 메타 성장 극도로 인색, 실패 시 세이브 삭제까지."</li>
+          </ul>
+        </div>
+        <div class="panel opportunities">
+          <div class="panel-title">긍정 — 무엇이 사랑받았나</div>
+          <ul>
+            <li><strong>[추천 29]</strong> "Striking Distance가 Hades를 보고 만든 것 같은 — 펑크 음악에 Sunset Overdrive 스타일. Rival 시스템이 매 런을 질주하게 만든다."</li>
+            <li><strong>[추천 26]</strong> "Hades에 손이 안 갔던 나 같은 사람에게 딱이다 (Hades for people that don't want to play Hades)."</li>
+            <li><strong>[추천 23]</strong> "Callisto Protocol 세계관 재해석이 훌륭하다. 무기·수트·적 다양성 좋음."</li>
+            <li><strong>[한국어]</strong> "하데스+보더랜드 감성. 패치 후 조작감 개선."</li>
+            <li>Steam Deck 플레이 리뷰 58건 — "거의 완벽"이라는 호평 다수.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="insight-box danger">
+        <div class="insight-title">센티먼트가 추가로 밝혀낸 것: 제품에도 구조적 약점이 있었다</div>
+        <div class="insight-content">앞선 장들이 "판매 부진 = 시장 진입 실패"를 보여줬다면, 전수 분석은 <strong>제품 설계에도 장르의 핵심 보상 구조를 훼손한 지점</strong>이 있었음을 보여준다. 로그라이트의 코어는 "죽고 → 조금 강해지고 → 결국 돌파하는" 성장 사이클인데, Redacted는 ① 클리어 전 자동 난이도 상승, ② 런 제한시간, ③ 실패 시 세이브 삭제, ④ 3종 화폐 그라인드로 이 사이클을 역행했다. 차별화를 위해 넣은 장치(Rival·탈출 레이스·타이머)가 오히려 이탈 사유로 작동한 것. 특히 <strong>스토어 페이지 최상단에 노출되는 최다 추천 리뷰가 부정(246 추천 — 긍정 최고치의 8배)</strong>이라는 점은, 가뜩이나 적은 방문자의 구매 전환까지 깎았을 가능성이 크다. 이 불만들의 상당수는 옵션·밸런스 패치로 해소 가능한 항목이었으나, 유저가 적어 개선의 명분과 여력이 줄고 → 개선이 늦어져 반등 기회도 사라지는 악순환에 들어갔다.</div>
+      </div>
+
+      <h3 style="margin:24px 0 8px;">평단 상세 (OpenCritic 22개 매체)</h3>
+      <div class="data-table-wrapper">
+        <table class="data-table">
+          <thead><tr><th>매체</th><th>점수</th><th>논조</th></tr></thead>
+          <tbody>
+            <tr><td>Cerealkillerz</td><td class="value-positive">8.6</td><td rowspan="3">긍정 진영: 코어 루프 만족감, "Hades 그림자에서 탈출", 자기 개성 충분</td></tr>
+            <tr><td>Pizza Fria · GameBlast</td><td class="value-positive">8.5</td></tr>
+            <tr><td>Game Rant · God is a Geek · TheSixthAxis</td><td class="value-positive">8.0</td></tr>
+            <tr><td>Push Square · GameGrin · 3DNews</td><td>7.0</td><td>중립: 잘 만들었으나 장르 내 특출나지 않음</td></tr>
+            <tr><td>GameSpot</td><td class="value-negative">6.0</td><td>"Hades 1·2가 존재하는 한 추천 어려움. 초반 밋밋, 결말 단조"</td></tr>
+            <tr class="highlight-row"><td>OpenCritic 종합</td><td>75 "Strong"</td><td>추천율 73% · 상위 37% (63퍼센타일). 공통 지적: 초반 그라인드 장벽, 밋밋한 근접 전투, 짧은 볼륨</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 style="margin:24px 0 8px;">커뮤니티 담론 (Reddit · ResetEra · 미디어)</h3>
+      <ul class="findings-list">
+        <li><span class="finding-icon neutral">•</span><div>공통 프레이밍은 <strong>"Hades in a prison"</strong> — 벤치마크는 명확하나 독창성 부족 논쟁이 상존. Digital Trends/ResetEra는 "Callisto Protocol의 재를 수습하려는 헤일메리(마지막 승부수)"로 규정.</div></li>
+        <li><span class="finding-icon negative">!</span><div>커뮤니티 최대 화두는 게임성이 아니라 <strong>"왜 아무도 이 게임을 모르는가"</strong> — 출시일(Hades II 대형 업데이트와 충돌)과 마케팅 부재가 유저들 사이에서도 사인(死因)으로 지목됨. 본 리포트 3장(퍼널 진단)과 동일 결론.</div></li>
+        <li><span class="finding-icon positive">✓</span><div><strong>Steam Deck에서 "거의 완벽"</strong>하다는 호평 다수 — 전체 리뷰의 16%(58건)가 Deck 플레이. 저가·짧은 세션과 결합하면 유효한 재발굴 자산.</div></li>
+      </ul>
+
+      <h3 style="margin:24px 0 8px;">센티먼트 기반 SWOT</h3>
+      <div class="swot-matrix">
+        <div class="swot-quadrant strengths">
+          <div class="swot-header">Strengths</div>
+          <ul>
+            <li>손맛 좋은 트윈스틱+근접 전투 (평단·유저 공통 호평)</li>
+            <li>독창적 셀셰이딩 아트 · 펑크 사운드트랙 (긍정률 93%)</li>
+            <li>$24.99 예산형 가격의 높은 가성비 인식 (긍정률 92%)</li>
+            <li>Steam Deck 최적화 우수 (리뷰 58건)</li>
+          </ul>
+        </div>
+        <div class="swot-quadrant weaknesses">
+          <div class="swot-header">Weaknesses</div>
+          <ul>
+            <li>강제 난이도 상승 → 성장감 결여 (최다 추천 부정 리뷰 246의 핵심)</li>
+            <li>과도한 그라인드 · 런 반복성 · 짧은 볼륨</li>
+            <li>밋밋한 근접 전투, UI 가림 · 조작 이슈</li>
+            <li>Rival 등 차별화 시스템의 임팩트 부족</li>
+          </ul>
+        </div>
+        <div class="swot-quadrant opportunities">
+          <div class="swot-header">Opportunities</div>
+          <ul>
+            <li>부정 사유 상당수가 밸런스·UI·옵션 패치로 해소 가능</li>
+            <li>바이옴 추가 DLC 요구 존재 (콘텐츠 볼륨 확장 여지)</li>
+            <li>Steam Deck · 할인 · 번들 기반 롱테일 재발굴 여지</li>
+            <li>Callisto 세계관 팬덤과의 연결 강화 (긍정률 92%)</li>
+          </ul>
+        </div>
+        <div class="swot-quadrant threats">
+          <div class="swot-header">Threats</div>
+          <ul>
+            <li>포화된 로그라이크 시장 + Hades의 그림자</li>
+            <li>초기 노출 실패로 인한 알고리즘 · 가시성 저하 고착</li>
+            <li>극소 활성 유저 → 커뮤니티 · 입소문 자생 불가</li>
+            <li>전작(TCP) 이미지로 인한 브랜드 부담</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="insight-box success">
+        <div class="insight-title">센티먼트 리포트의 3대 제언 (원문 요약)</div>
+        <div class="insight-content"><strong>① 제품 개선은 명확하다</strong> — 강제 난이도 상승 완화(난이도 선택지·heat 초기화 옵션), UI 초상화/자막 크기 옵션, 그라인드 곡선 조정. 최다 추천 부정 리뷰 3건의 핵심이며 대부분 밸런스·옵션 패치로 대응 가능. <strong>② 진짜 문제는 도달이다</strong> — 게임성 대비 인지·판매가 극단적으로 낮음. 소규모 타이틀 전략에서 출시 타이밍(경쟁작 회피)과 초기 노출 확보가 제품 품질만큼 중요. <strong>③ 재발굴 여지</strong> — 82.7% 긍정·Deck 호평·저가 조건은 번들·할인·Deck 프로모션 기반 롱테일에 유리. 밸런스 패치 후 재마케팅 ROI 검토 가치 — 현재 추진 중인 $9.99 영구 인하(1장 타임라인)의 센티먼트 측 근거.</div>
+      </div>
+    </section>
+
+    <!-- ================= Section 6 ================= -->
+    <section class="report-section" id="section-6">
+      <div class="section-header">
+        <span class="section-number">06</span>
+        <div>
+          <h2 class="section-title">실패 원인 구조 분석 (2축 · 6 Layers)</h2>
+          <p class="section-subtitle">시장 진입 실패(주원인) + 제품 설계 약점(증폭 요인) — 내부 포스트모템 · 센티먼트 전수 · 외부 근거 교차 검증</p>
+        </div>
+      </div>
+
+      <div class="data-table-wrapper">
+        <table class="data-table">
+          <thead><tr><th>Layer</th><th>원인</th><th>내부 근거 (포스트모템·KPI 트래킹)</th><th>외부 근거</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>L0. 제품 설계</strong></td>
+              <td>장르 코어 보상 구조 훼손 — 검증 전 프로덕션 진행</td>
+              <td>"게임플레이 엣지 검증 전 다음 개발 단계 진행 결정"(포스트모템 실패 원인 3), 컨셉→출시 17개월 압축 일정</td>
+              <td>최다 추천 부정 리뷰(246): 자동 난이도 상승·성장감 부재·런 타이머·세이브 삭제. 차별화 장치가 이탈 사유로 작동 (5장 전수 분석)</td>
+            </tr>
+            <tr>
+              <td><strong>L1. 거버넌스</strong></td>
+              <td>비즈니스 플랜 미얼라인 + 늦은 의사결정</td>
+              <td>킥오프 시 목표 불일치(포스트모템 실패 원인 1위), GTM 6차례 수정, 런칭 그린라이트 9월 말(조건부), 마케팅 승인 런칭 3.5주 전, Game Pass 데이원 상실</td>
+              <td>발표(8/22)→출시(10/31) 10주는 업계 통상 캠페인 대비 극단적 단기</td>
+            </tr>
+            <tr>
+              <td><strong>L2. 인지도</strong></td>
+              <td>사전 인지도 부재 → 커뮤니티 스노우볼 불발</td>
+              <td>Unaided Awareness 0.0%, Buzz Volume ~18K(동종 대비 낮음), 프리오더 21%, "프리미엄 런칭 전환에는 강한 Pre-Awareness 필수"(포스트모템 2대 교훈)</td>
+              <td>위시리스트 ~20K는 장르 최소 권장선(10K+) 언저리, 전환 벤치마크가 실적을 정확히 예측</td>
+            </tr>
+            <tr>
+              <td><strong>L3. 장르 전략</strong></td>
+              <td>데모·Next Fest·EA 생략, 1.0 프리미엄 직행</td>
+              <td>"Place and Chase(일단 출시해두고 사후 마케팅으로 추격하는) 전략은 얼리액세스가 아닌 완성판 출시에 부적합"(포스트모템 학습), 출시 후 콘텐츠 업데이트 계획 부재로 장기 판매 회복 경로 없음</td>
+              <td>EA 졸업작의 1.0이 EA 런칭을 넘는 경우 20~21%뿐, Next Fest 데모 위시리스트 +1,364%·전환 +500% (7장 상세)</td>
+            </tr>
+            <tr>
+              <td><strong>L4. 타이밍</strong></td>
+              <td>최악의 출시 윈도우</td>
+              <td>KPI 트래킹에 "Dragon Age/CoD BLOPS6 경쟁" 부진 원인으로 반복 기록, 크리에이터들이 경쟁작 우선으로 커버리지 축소</td>
+              <td>복수 매체가 "Hades II Olympic Update(10/16) 직후 출시"를 직접 악재로 지목</td>
+            </tr>
+            <tr>
+              <td><strong>L5. IP·가격</strong></td>
+              <td>훼손된 IP + 검증작과 동일 정가</td>
+              <td>스튜디오 예측이 아웃라이어 의존 + SRP 과대평가, $24.99는 Hades·Dead Cells(메타 93·89)와 동일 정가로 열위</td>
+              <td>"상업 실패한 TCP의 hail Mary" 프레임(외신), "본편 세계관 확장 실패" 평(GameSpot) — IP가 자산이 아닌 중립~부채</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="insight-box">
+        <div class="insight-title">2축 인과 구조: 두 원인은 따로가 아니라 서로를 악화시켰다</div>
+        <div class="insight-content"><strong>[시장 진입 축]</strong> L1(거버넌스)이 L2(인지도)를 만들었다 — 그린라이트 지연이 마케팅 런웨이와 퍼스트파티 기회를 삭제했고, 예산 축소가 인지 형성을 막았다. L3(장르 전략)은 L2를 보완할 수 있었던 무료 경로(데모·EA 커뮤니티)마저 닫았다. L4·L5는 낮아진 체력에 가해진 마지막 타격.<br><br><strong>[제품 설계 축]</strong> L0은 판매 부진의 주원인은 아니지만 회복을 막은 증폭 요인이다 — 성장감 부재가 입소문과 리텐션을 눌렀고, 최다 추천 부정 리뷰(246)가 스토어 첫인상을 훼손했다. 유저가 적으니 패치 개선의 명분·여력이 줄고, 개선이 늦어지니 반등 기회도 사라지는 <strong>악순환 루프</strong>가 완성됐다 (L0의 불만 대부분은 옵션·밸런스 패치로 해소 가능한 항목이었다는 점이 특히 뼈아프다).<br><br><strong>교정 우선순위: L1 → L0 → L3 → L2 — 넷 모두 개발 초기에 결정되는 사항이다.</strong></div>
+      </div>
+    </section>
+
+    <!-- ================= Section 6 ================= -->
+    <section class="report-section" id="section-7">
+      <div class="section-header">
+        <span class="section-number">07</span>
+        <div>
+          <h2 class="section-title">로그라이트 장르의 법칙 (외부 리서치)</h2>
+          <p class="section-subtitle">"어떤 근거로 그렇게 말하는가" — 주장별 실증 데이터</p>
+        </div>
+      </div>
+
+      <h3 style="margin:24px 0 8px;">6-1. 시장 구조: 중앙값이 높은 히트 주도 시장, 관심도는 하락 국면</h3>
+      <ul class="findings-list">
+        <li><span class="finding-icon neutral">•</span><div>Steam roguelike/roguelite 태그 게임 4,200개+, 월 30개+ 신규 출시. Steam 전체 출시도 2024년 18.5K → 2025년 20K개로 증가 (SteamDB, <strong>실증</strong>).</div></li>
+        <li><span class="finding-icon neutral">•</span><div>로그라이크 덱빌더 기준 중앙값 매출 ~$38K로 서브장르 상위권이나, 상위작(Slay the Spire 2: EA 2주 460만 장/$92M, Balatro: 11개월 500만 장)과의 격차가 극단적. Hype 태그 랭킹은 전년 대비 하락 — 공급 과잉·유저 피로 신호 (GameDiscoverCo, <strong>준실증</strong>).</div></li>
+        <li><span class="finding-icon neutral">•</span><div>장르팬 기대치: 스탯 강화형 메타 프로그레션 피로 표출, "런 다양성을 늘리는 언락" 선호. Dead Cells 개발진: "Hades 이후 유저는 EA 게임에도 사실상 완제품 수준을 기대" (<strong>통념·개발자 증언</strong>) — Redacted 유보 리뷰(반복성·그라인드)와 일치.</div></li>
+      </ul>
+
+      <h3 style="margin:24px 0 8px;">6-2. 데모·Next Fest 효과의 근거</h3>
+      <ul class="findings-list">
+        <li><span class="finding-icon positive">✓</span><div><strong>Valve 공식 데이터</strong>: Next Fest 기간 일일 위시리스트 추가 중앙값 <strong>+1,364%</strong>, 데모 보유 게임의 위시리스트→구매 전환 중앙값 <strong>+500%</strong> (직전 2주 대비) (<strong>실증</strong>).</div></li>
+        <li><span class="finding-icon positive">✓</span><div><strong>Zukowski 벤치마크</strong> (n=182): Next Fest 획득 위시리스트는 진입 시점 위시리스트와 상관 r=0.825. 진입 1만~10만 구간이면 중앙값 +5,215개. 데모를 페스트 훨씬 전에 공개한 게임이 ~2.5배 더 획득. 권장: 최소 2,000+ 위시리스트로 진입 (<strong>준실증</strong>).</div></li>
+        <li><span class="finding-icon neutral">•</span><div>정직한 한계: "로그라이트라서 데모 효과가 특히 크다"는 직접 실증은 없음. 다만 데모가 '스트리머'와 '페스티벌' 채널을 여는 열쇠라는 분석 + 로그라이트에서 데모→스트리머 경로가 작동한 사례(Balatro 데모, ZERO Sievert)는 확인됨 (<strong>정황</strong>). 데모는 증폭기이지 발화점이 아님 — Bramble Royale은 Next Fest 참가에도 ~800 위시리스트에 그침.</div></li>
+      </ul>
+
+      <h3 style="margin:24px 0 8px;">6-3. 얼리액세스: "EA 런칭이 사실상 본 런칭"</h3>
+      <div class="chart-container">
+        <div class="chart-title">EA vs 1.0 — 실증 데이터</div>
+        <div class="chart-subtitle">좌: Hades 판매 구성 (Supergiant 공식) / 우: EA 졸업작 중 1.0 첫 30일이 EA 첫 30일 매출을 넘은 비율 (GameDiscoverCo)</div>
+        <canvas id="eaChart" height="260"></canvas>
+        <div class="chart-insights">
+          <ul>
+            <li>Hades: 누적 100만 장 중 70만 장이 EA 기간 판매 — EA가 판매를 잠식하지 않고 기반이 됨. Dead Cells·Slay the Spire·Vampire Survivors·Hades II·StS2 모두 EA 경유. 반례는 Balatro(1.0 직행) 정도.</li>
+            <li>GameDiscoverCo: 1.0 첫 30일 매출이 EA 첫 30일을 넘는 게임은 20%(2025)~21%(2026, n=91). 1.0 30일 매출 중앙값은 EA 30일의 ~40%. <strong>1.0에 알고리즘 마법은 없다.</strong></li>
+            <li>단서: EA 진입 시점의 콘텐츠 완성도 기준이 크게 상승(Hades 효과) — EA는 "미완성 무료 통행권"이 아니라 커뮤니티 빌드 수단.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 style="margin:24px 0 8px;">6-4. 위시리스트 전환 벤치마크</h3>
+      <ul class="findings-list">
+        <li><span class="finding-icon neutral">•</span><div>GameDiscoverCo (2024.9~2025.9): 런칭 위시리스트 25K+ 게임의 1주차 판매/위시리스트 중앙값 <strong>0.15x</strong>, <strong>$10 초과 가격 게임은 0.10x</strong>. 개별 편차 10~20배 — 예측이 아닌 보수적 기준선으로 사용 (<strong>준실증</strong>).</div></li>
+        <li><span class="finding-icon neutral">•</span><div>Zukowski: 유의미한 런칭 최소선 위시리스트 10,000+ (<strong>전문가 휴리스틱</strong>).</div></li>
+      </ul>
+
+      <h3 style="margin:24px 0 8px;">6-5. 스트리머 = 이 장르 최대 전환 채널</h3>
+      <ul class="findings-list">
+        <li><span class="finding-icon positive">✓</span><div><strong>ZERO Sievert 코호트 분석</strong>: Splattercat 방송이 있던 달 위시리스트 코호트가 최고 구매 전환율 — 시청→전환의 드문 코호트 단위 실증 (<strong>실증</strong>).</div></li>
+        <li><span class="finding-icon neutral">•</span><div>Vampire Survivors(짧은 런+랜덤성+저가 = 스트리밍 최적 구조로 Twitch 피크 14만), Balatro(스트리머 토너먼트 "Jimbo's Invitational"로 방송 지속시간 연장, 1개월 100만 장) (<strong>사례</strong>).</div></li>
+        <li><span class="finding-icon negative">!</span><div>역방향 주의: 장르 유튜버는 히트작 하나를 오래 파는 경향 — 신작은 기존 히트작에게 크리에이터 지분을 빼앗김. 콜드메일 물량전(Bramble Royale: 200명 접촉, 낮은 응답률)보다 소수 핵심 크리에이터 사전 확보가 유효. Redacted의 LIRIK 사례가 이를 내부적으로도 입증.</div></li>
+      </ul>
+
+      <h3 style="margin:24px 0 8px;">6-6. 구조적 쌍둥이: Bramble Royale 공개 포스트모템</h3>
+      <div class="data-table-wrapper">
+        <table class="data-table">
+          <thead><tr><th>항목</th><th>Bramble Royale (2025-03)</th><th>[REDACTED] (2024-10)</th></tr></thead>
+          <tbody>
+            <tr><td>평가</td><td>긍정적 리뷰, 검증된 개발자(전작 누적 $1.1M)</td><td>Steam 82.7% 긍정, Metacritic 77</td></tr>
+            <tr><td>런칭 위시리스트</td><td>4,117</td><td>~20K (PS+Steam 합산)</td></tr>
+            <tr><td>초기 실적</td><td>1주차 703장 / $8,049</td><td>프리오더 3,510장, 출시월 5,464장</td></tr>
+            <tr><td>공통 원인</td><td colspan="2">위시리스트 스케일 실패(근본), 마케팅 훅 부재, "또 하나의 장르 클론" 인식, 크리에이터 확보 실패</td></tr>
+            <tr class="highlight-row"><td>개발자 결론</td><td colspan="2">"특별한 도약 장치가 없으면 이것이 디폴트 결과" — 잘 만든 평범한 로그라이트의 기본값은 실패</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ================= Section 7 ================= -->
+    <section class="report-section" id="section-8">
+      <div class="section-header">
+        <span class="section-number">08</span>
+        <div>
+          <h2 class="section-title">NUG 적용 인사이트 &amp; 게이트 체크리스트</h2>
+          <p class="section-subtitle">반면교사 7개 조항 → 실행 가능한 게이트로 전환</p>
+        </div>
+      </div>
+
+      <div class="data-table-wrapper">
+        <table class="data-table">
+          <thead><tr><th>#</th><th>반면교사 (Redacted에서 일어난 일)</th><th>NUG 액션</th><th>근거 강도</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>킥오프 시 비즈니스 플랜 미얼라인 → GTM 6차례 수정, 늦은 그린라이트</td><td><strong>킥오프 시점에 판매 예측·손익분기·마케팅 예산·의사결정 오너를 문서로 합의</strong>하고 durability 확보. 포스트모템이 도입한 "VS 이전 이지선다(조기 종료 or 엣지+PMF 검증 후 풀 프로덕션)" 프로세스를 NUG에 적용</td><td>내부 실증</td></tr>
+            <tr><td>2</td><td>Hades·Dead Cells 기준 예측 → low-case의 57%</td><td><strong>판매 예측은 장르 중앙값 + 위시리스트 × 0.10~0.15(1주차)</strong>로. 아웃라이어는 upside 시나리오로만. $10 초과 가격이면 0.10x 적용</td><td>준실증</td></tr>
+            <tr><td>3</td><td>발표→출시 10주, Unaided Awareness 0.0%</td><td><strong>인지도 게이트</strong>: 발표→출시 런웨이 최소 6개월+, 출시 그린라이트 조건에 위시리스트 정량 기준 명시 (Next Fest 진입 전 2,000+ / 출시 전 10,000+ / 목표 25,000+)</td><td>준실증</td></tr>
+            <tr><td>4</td><td>데모·Next Fest 미참가</td><td><strong>데모 조기 공개 + 마지막 Next Fest 진입을 캠페인 기본값으로.</strong> 데모 퍼널(플레이→위시리스트 전환)을 훅 검증 데이터로 활용</td><td>실증 (Valve)</td></tr>
+            <tr><td>5</td><td>1.0 프리미엄 직행, 출시 후 로드맵 부재</td><td><strong>EA 경로를 디폴트로 검토.</strong> "EA 런칭 = 본 런칭"으로 취급해 EA 진입 시점에 충분한 콘텐츠 볼륨 확보(Hades 이후 상승한 기대치). 1.0 부스트에 기대는 계획 금지. 출시 후 최소 12개월 업데이트 로드맵을 그린라이트 조건에 포함</td><td>실증 (GDCo)</td></tr>
+            <tr><td>6</td><td>Hades II 업데이트·CoD·Veilguard와 충돌</td><td><strong>출시 캘린더 리스크 평가에 동일 장르 킬러 타이틀의 대형 업데이트 포함.</strong> 윈도우 충돌 시 연기 권한을 사전 합의</td><td>사례</td></tr>
+            <tr><td>7</td><td>인플루언서 KPI 초과했으나 절대 규모 부족, LIRIK 1명이 노출의 대부분</td><td><strong>소수 핵심 장르 스트리머를 데모 단계부터 확보</strong>(콜드메일 물량전 지양). 방송 지속시간을 늘리는 장치(토너먼트·시드 경쟁 등) 기획. 퍼스트파티/구독 서비스 buyout 협상은 조기 착수</td><td>실증+사례</td></tr>
+            <tr><td>8</td><td>차별화 장치(자동 난이도 상승·런 타이머·세이브 삭제)가 장르 코어 보상(성장 사이클)을 역행 — 최다 추천 부정 리뷰(246)의 핵심, 이탈·입소문 억제 요인</td><td><strong>"장르 코어 보상 체크리스트" 도입</strong>: 차별화 시스템이 성장감·파워 판타지를 훼손하지 않는지 플레이테스트에서 정량 측정(런별 체감 성장, 재도전 의욕). 난이도 선택지·그라인드 곡선은 옵션으로 조정 가능하게 설계. 출시 후 최다 추천 부정 리뷰에 대한 신속 대응(패치+공지) 프로세스 확보</td><td>내부 실증 (전수 분석)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="chart-container">
+        <div class="chart-title">NUG 액션 우선순위: Impact vs Effort</div>
+        <div class="chart-subtitle">Impact = 판매 결과에 미치는 영향(1-10), Effort = 조직적 실행 난이도(1-10)</div>
+        <canvas id="impactChart" height="300"></canvas>
+        <div class="chart-insights">
+          <ul>
+            <li>최우선(고임팩트·저노력): #2 보수적 예측 공식, #4 데모+Next Fest, #6 캘린더 리스크 평가 — 즉시 도입 가능.</li>
+            <li>고임팩트·고노력: #1 킥오프 얼라인먼트, #3 인지도 게이트, #5 EA 경로 — 조직 프로세스 변경 필요하나 Redacted 실패의 근본 원인을 직접 겨냥.</li>
+            <li>#8 장르 코어 보상 검증은 중간 노력·고임팩트 — 플레이테스트 설계에 측정 항목을 추가하는 수준으로 시작 가능하며, 제품 축 실패의 재발을 막는 유일한 장치.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="recommendation-box">
+        <div class="rec-label">Stage-Gate Checklist</div>
+        <div class="rec-title">NUG Go/No-Go 게이트 제안</div>
+        <div class="rec-content">
+          <strong>G1. 킥오프</strong> — 판매 예측 공식(중앙값 기준)·손익분기·마케팅 예산·오너십 합의 문서화. 미합의 시 프로덕션 진입 불가.<br><br>
+          <strong>G2. 버티컬 슬라이스</strong> (핵심 재미를 보여주는 대표 구간 빌드) — 게임플레이의 차별화 강점 + 시장 수요 적합성(PMF)을 다중 검증(Market Insights·외부 벤더·인플루언서 플레이테스트). "또 하나의 로그라이트" 판정 시 차별화 훅 재작업 or 조기 종료.<br><br>
+          <strong>G3. 데모 공개</strong> — 데모 퍼널 지표(완주율, 데모→위시리스트 전환)와 위시리스트 2,000+ 달성 후 Next Fest 진입. 데모 플레이테스트에서 장르 코어 보상 체크(런별 체감 성장·재도전 의욕) 통과 필수.<br><br>
+          <strong>G4. 출시(또는 EA) 그린라이트</strong> — 위시리스트 10,000+(목표 25,000+), 핵심 스트리머 확보, 경쟁 캘린더 클리어, paid media 예산 확정 집행 계획. <u>하나라도 미달 시 출시 연기가 기본값.</u><br><br>
+          <strong>G5. 출시 후 90일</strong> — 위시리스트 전환율·CCU·리뷰 테마 분석(특히 최다 추천 부정 리뷰) 리뷰 → 12개월 로드맵 유지/피벗/수확(harvest) 결정. 패치로 해소 가능한 최다 공감 불만은 30일 내 대응을 원칙으로(스토어 첫인상 방어). Redacted처럼 "업데이트 없는 롱테일"은 세일 반등 외 회복 경로가 없음.
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Section 8 ================= -->
+    <section class="report-section" id="section-9">
+      <div class="section-header">
+        <span class="section-number">09</span>
+        <div>
+          <h2 class="section-title">데이터 신뢰도 &amp; 한계</h2>
+          <p class="section-subtitle">출처 유형별 등급 구분</p>
+        </div>
+      </div>
+
+      <div class="data-table-wrapper">
+        <table class="data-table">
+          <thead><tr><th>등급</th><th>데이터</th><th>비고</th></tr></thead>
+          <tbody>
+            <tr><td class="value-positive"><strong>A (내부 실측)</strong></td><td>월별 판매·순매출 전표, 프리오더, Nielsen KPI, 마케팅 집행액, 예측 대비 달성률</td><td>Confluence 포스트모템·KPI 트래킹·가격 인하 보고서 원문</td></tr>
+            <tr><td class="value-positive"><strong>A (전수 실측)</strong></td><td>센티먼트 분석 전체: 리뷰 359건(297/62), 월별 유입, 테마별 언급 수, 언어 분포, 대표 리뷰</td><td>Steam 공식 리뷰 API 전수 수집 (내부 센티먼트 리포트, 2026-07-15)</td></tr>
+            <tr><td><strong>B (외부 공식/직접 데이터)</strong></td><td>Steam 리뷰 수·비율, SteamDB CCU·가격 이력, Metacritic/OpenCritic, Valve Next Fest 효과, Supergiant/개발사 공식 발표</td><td>플랫폼 직접 집계 또는 공식 발표</td></tr>
+            <tr><td><strong>C (서드파티 추정/서베이)</strong></td><td>Steam 소유자 추정(Gamalytic 12.7K vs PlayTracker 19.6K — 편차 큼), GDCo 위시리스트 전환·EA 벤치마크, Zukowski 서베이</td><td>범위값으로만 사용, 개별 편차 10~20배 유의</td></tr>
+            <tr><td class="value-negative"><strong>D (통념/정성)</strong></td><td>"로그라이트는 데모 효과가 특히 크다", 장르팬 기대치, IP 훼손 영향, 시장 규모($B 단위)</td><td>직접 실증 없음 — 방향성 참고용</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="insight-box warning">
+        <div class="insight-title">해석 시 유의사항</div>
+        <div class="insight-content">① 내부 판매 전표는 전 플랫폼 합산이고 외부 추정치는 Steam 단독이므로 직접 비교 불가(양자는 정합적). ② 출시일 표기가 문서 간 상이(10/27 조기 언락 vs 10/31 공식) — 본 리포트는 10/28 얼리 언락 / 10/31 공식 출시로 통일. ③ 위시리스트 전환 벤치마크는 중앙값이며 예측 모델이 아님. ④ Steam 리뷰 수는 수집 시점·집계 기준(구매자 한정 여부)에 따라 337~359건으로 표기가 갈림 — 본 리포트는 전수 조사 기준 359건(82.7%)으로 통일. 피크 CCU도 소스에 따라 168~169로 1명 차이. ⑤ 본 리포트는 내부 의사결정 참고용이며 수치 인용 시 원문 문서를 확인할 것.</div>
+      </div>
+    </section>
+
+
+
+  </main>
+
+  <aside class="report-container appendix-section" id="appendix" role="complementary" aria-label="부록">
+    <h2>Appendix: 출처</h2>
+    <div class="source-citations">
+      <div class="citation-title">내부 문서 (KRAFTON Confluence · Slack)</div>
+      <ol>
+        <li><a href="https://krafton.atlassian.net/wiki/spaces/PublishingGroup/pages/189727462/REDACTED+Publishing+Postmortem+January+2025">[REDACTED] Publishing Postmortem | January 2025</a> — 예측 대비 실적, 프리오더, Nielsen, 마케팅 집행, 2대 교훈, 액션 아이템</li>
+        <li><a href="https://krafton.atlassian.net/wiki/spaces/PublishingGroup/pages/189987953/REDACTED+KPI+Tracking">[REDACTED] KPI Tracking</a> — 주간 Nielsen, 위시리스트, PR/소셜/인플루언서 KPI, LIRIK 방송 데이터</li>
+        <li><a href="https://krafton.atlassian.net/wiki/spaces/PUBDIV3/pages/1111692589/Redacted+Redacted+Price+Reduction">Redacted 가격 영구 할인 // Redacted Price Reduction</a> — 월별 판매 전표, 현황 지표, $9.99 인하 논리, 경쟁 가격 비교</li>
+        <li>Slack #cph_core_sds_pub · #gpd2_pm · #gpd2_hq_kr · #d4_rivals — 영구 인하 협의(SDS 얼라인), 2주년 앵커링 논의, 백카탈로그 프레임워크 반영</li>
+        <li>[REDACTED] User Sentiment Report (2026-07-15) — Steam 리뷰 359건 전수 + OpenCritic 22개 매체 + Reddit/ResetEra/YouTube 커뮤니티 통합 분석 (5장의 원출처)</li>
+      </ol>
+      <div class="citation-title" style="margin-top:24px;">외부 — Redacted 성과</div>
+      <ol>
+        <li><a href="https://store.steampowered.com/app/2229940/REDACTED/">Steam 스토어 페이지</a> · <a href="https://steamdb.info/app/2229940/charts/">SteamDB Charts/Price History</a> · <a href="https://steamspy.com/app/2229940">SteamSpy</a> · <a href="https://gamalytic.com/game/2229940">Gamalytic</a></li>
+        <li><a href="https://www.metacritic.com/game/redacted/">Metacritic</a> · <a href="https://opencritic.com/game/17554/-redacted-">OpenCritic</a> · <a href="https://www.gamespot.com/reviews/redacted-review-prison-break/1900-6418307/">GameSpot 리뷰</a></li>
+        <li><a href="https://www.krafton.com/en/news/press/striking-distance-studios-goes-rogue-with-its-new-game-redacted/">KRAFTON 보도자료 (Gamescom 발표)</a> · <a href="https://blog.playstation.com/2024/10/28/redacted-launches-october-31-meet-some-of-black-iron-prisons-deadliest-foes/">PlayStation Blog</a></li>
+        <li><a href="https://opencritic.com/news/10575/-redacted-is-todays-free-epic-games-store-game-for-december-30th-2024">EGS 무료 배포 (DualShockers/OpenCritic)</a> · <a href="https://www.videogameschronicle.com/news/callisto-protocol-studio-suffers-layoffs-but-remains-operational-krafton-confirms/">VGC — SDS 감원</a> · <a href="https://www.digitaltrends.com/gaming/redacted-hands-on-impressions-pc-steam-deck/">Digital Trends 핸즈온</a></li>
+      </ol>
+      <div class="citation-title" style="margin-top:24px;">외부 — 장르 리서치</div>
+      <ol>
+        <li><a href="https://www.gamedeveloper.com/business/steam-next-fest-continues-to-boost-wishlisting-and-sales-says-valve">Valve — Next Fest 위시리스트/전환 효과</a> · <a href="https://howtomarketagame.com/2025/03/26/benchmarks-how-many-wishlists-can-i-get-from-steam-next-fest/">Zukowski — Next Fest 벤치마크</a></li>
+        <li><a href="https://newsletter.gamediscover.co/p/the-state-of-steam-wishlist-conversions">GameDiscoverCo — 위시리스트 전환 벤치마크</a> · <a href="https://newsletter.gamediscover.co/p/the-state-of-steam-early-access-graduates">GameDiscoverCo — EA 졸업작 분석</a></li>
+        <li><a href="https://www.gamespot.com/articles/hades-has-sold-1-million-copies-nearly-one-third-sold-in-last-few-days/1100-6482388/">Hades 판매 구성 (Supergiant)</a> · <a href="https://newsletter.gamediscover.co/p/how-balatro-hit-1-million-sales-in">GameDiscoverCo — Balatro 분석</a></li>
+        <li><a href="https://newsletter.gamediscover.co/p/why-did-this-excellent-roguelike">GameDiscoverCo — Bramble Royale 포스트모템</a> · <a href="https://slothwerks.substack.com/p/bramble-royale-steam-launch-retro">Slothwerks 원문</a></li>
+        <li><a href="https://www.gamesradar.com/games/roguelike/after-games-like-hades-players-expect-more-from-steam-early-access-games-than-they-did-even-5-years-ago-dead-cells-creators-say-but-thats-fair-because-in-a-way-they-are-buying-the-game/">GamesRadar — Dead Cells 개발진, EA 기대치</a> · <a href="https://gameworldobserver.com/2023/03/10/game-demos-increase-visibility-on-steam">GWO — 데모 가시성/ZERO Sievert 코호트</a> · <a href="https://steamdb.info/stats/releases/">SteamDB — 연간 출시량</a></li>
+      </ol>
+      <div class="citation-title" style="margin-top:24px;">면책</div>
+      <ol>
+        <li>본 리포트는 사내 의사결정 참고용이다. 외부 추정치의 정확성은 보증되지 않으며, 의사결정 시 원문 재검증을 권장한다. 내부 수치 포함 문서이므로 사외 공유 금지.</li>
+      </ol>
+    </div>
+  </aside>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const C = { blue:'#4A90E2', blueD:'#357ABD', orange:'#F5A623', green:'#7ED321', red:'#D0021B', dark:'#2C3E50', gray:'#BDC3C7' };
+      const months = ['24-08','24-09','24-10','24-11','24-12','25-01','25-02','25-03','25-04','25-05','25-06','25-07','25-08','25-09','25-10','25-11','25-12','26-01','26-02','26-03','26-04','26-05'];
+      const units = [146,239,5464,10949,8056,4792,1237,1897,2575,869,2113,815,318,263,828,335,592,494,341,364,308,186];
+      const netRev = [1149,3366,72287,148236,106844,59948,16674,23846,29082,10964,22835,9657,4746,3402,11128,5216,7006,7970,5476,5927,4951,2849];
+
+      new Chart(document.getElementById('monthlyChart'), {
+        data: {
+          labels: months,
+          datasets: [
+            { type:'bar', label:'판매량 (units)', data:units, backgroundColor:'rgba(74,144,226,0.55)', yAxisID:'y', order:2 },
+            { type:'line', label:'순매출 (USD)', data:netRev, borderColor:C.red, backgroundColor:C.red, tension:0.25, pointRadius:2.5, yAxisID:'y1', order:1 }
+          ]
+        },
+        options: {
+          responsive:true, maintainAspectRatio:false,
+          interaction:{ mode:'index', intersect:false },
+          scales: {
+            y:{ position:'left', title:{display:true,text:'Units'}, grid:{color:'rgba(0,0,0,0.05)'} },
+            y1:{ position:'right', title:{display:true,text:'Net Revenue ($)'}, grid:{drawOnChartArea:false},
+                 ticks:{ callback:v=>'$'+(v/1000)+'K' } }
+          },
+          plugins:{ legend:{position:'bottom'}, tooltip:{ callbacks:{ label:ctx=> ctx.dataset.label.includes('순매출') ? ' 순매출 $'+ctx.parsed.y.toLocaleString() : ' '+ctx.parsed.y.toLocaleString()+' units' } } }
+        }
+      });
+
+      new Chart(document.getElementById('forecastChart'), {
+        type:'bar',
+        data:{
+          labels:['Low-case 대비','Mid-case 대비','High-case 대비'],
+          datasets:[
+            { label:'Unit Sales 달성률 (%)', data:[57,24,10], backgroundColor:'rgba(74,144,226,0.75)' },
+            { label:'Unit Revenue 달성률 (%)', data:[59,25,10], backgroundColor:'rgba(245,166,35,0.8)' },
+            { label:'Revenue + EGS buyout $700K (%)', data:[143, 59.5, 23.8], backgroundColor:'rgba(126,211,33,0.7)' }
+          ]
+        },
+        options:{
+          responsive:true, maintainAspectRatio:false,
+          scales:{ y:{ max:160, title:{display:true,text:'예측 대비 %'}, grid:{color:'rgba(0,0,0,0.05)'} } },
+          plugins:{
+            legend:{position:'bottom'},
+            annotation:undefined,
+            tooltip:{ callbacks:{ label:ctx=>' '+ctx.dataset.label+': '+ctx.parsed.y+'%' } }
+          }
+        }
+      });
+
+      new Chart(document.getElementById('preorderChart'), {
+        type:'bar',
+        data:{
+          labels:['PlayStation','Xbox','PC (Steam/EGS)','합계'],
+          datasets:[
+            { label:'목표', data:[6699,4813,5238,16750], backgroundColor:'rgba(189,195,199,0.6)' },
+            { label:'실적', data:[1677,429,1404,3510], backgroundColor:'rgba(208,2,27,0.7)' }
+          ]
+        },
+        options:{
+          responsive:true, maintainAspectRatio:false,
+          scales:{ y:{ title:{display:true,text:'프리오더 (units)'}, grid:{color:'rgba(0,0,0,0.05)'} } },
+          plugins:{ legend:{position:'bottom'} }
+        }
+      });
+
+      new Chart(document.getElementById('wishlistChart'), {
+        type:'bar',
+        indexAxis:'y',
+        data:{
+          labels:['벤치마크 하단 (WL 20K × 0.10)','벤치마크 상단 (WL 20K × 0.15)','실제 출시월 판매 (2024-10, 전 플랫폼)'],
+          datasets:[{ label:'1주차/출시월 판매 (units)', data:[2000,3000,5464],
+            backgroundColor:['rgba(74,144,226,0.5)','rgba(74,144,226,0.75)','rgba(245,166,35,0.85)'] }]
+        },
+        options:{
+          indexAxis:'y', responsive:true, maintainAspectRatio:false,
+          scales:{ x:{ title:{display:true,text:'Units'}, grid:{color:'rgba(0,0,0,0.05)'} } },
+          plugins:{ legend:{display:false} }
+        }
+      });
+
+      new Chart(document.getElementById('eaChart'), {
+        type:'bar',
+        data:{
+          labels:['Hades: EA 기간 판매','Hades: 1.0 이후 판매 (첫 100만 중)','EA 졸업작 중 1.0 30일 > EA 30일 (%)','1.0 30일 매출 중앙값 (EA 30일 대비 %)'],
+          datasets:[{ label:'값', data:[700000,300000,20,40],
+            backgroundColor:['rgba(74,144,226,0.75)','rgba(74,144,226,0.35)','rgba(208,2,27,0.7)','rgba(245,166,35,0.8)'] }]
+        },
+        options:{
+          responsive:true, maintainAspectRatio:false,
+          scales:{ y:{ type:'logarithmic', title:{display:true,text:'장 수 / % (로그 스케일)'} } },
+          plugins:{ legend:{display:false},
+            tooltip:{ callbacks:{ label:ctx=> ctx.dataIndex<2 ? ' '+ctx.parsed.y.toLocaleString()+' 장' : ' '+ctx.parsed.y+'%' } } }
+        }
+      });
+
+      // ===== 센티먼트 차트 (5장) =====
+      new Chart(document.getElementById('scoresChart'), {
+        type:'bar',
+        data:{
+          labels:['Steam 긍정률','OpenCritic 점수','평단 추천율','OpenCritic 퍼센타일'],
+          datasets:[{ label:'점수 (100 기준)', data:[82.7,75,73,63],
+            backgroundColor:['rgba(126,211,33,0.75)','rgba(245,166,35,0.8)','rgba(74,144,226,0.75)','rgba(189,195,199,0.8)'] }]},
+        options:{ indexAxis:'y', responsive:true, maintainAspectRatio:false,
+          scales:{ x:{ max:100, grid:{color:'rgba(0,0,0,0.05)'} }, y:{grid:{display:false}} },
+          plugins:{ legend:{display:false} } }
+      });
+
+      const sMonths=['24-10','24-11','24-12','25-01','25-02','25-03','25-04','25-05','25-06','25-07','25-08','25-09','25-10','25-11','25-12','26-01','26-02','26-03','26-04','26-05','26-06','26-07'];
+      const sPos=[61,102,33,26,11,2,7,5,7,8,5,2,1,0,5,1,1,1,2,2,9,6];
+      const sNeg=[7,15,8,5,2,1,4,0,3,2,0,0,2,1,1,1,0,0,0,1,5,4];
+      new Chart(document.getElementById('reviewTimelineChart'), {
+        type:'bar',
+        data:{ labels:sMonths, datasets:[
+          { label:'긍정', data:sPos, backgroundColor:'rgba(126,211,33,0.75)', stack:'s' },
+          { label:'부정', data:sNeg, backgroundColor:'rgba(208,2,27,0.7)', stack:'s' } ]},
+        options:{ responsive:true, maintainAspectRatio:false,
+          scales:{ x:{stacked:true, grid:{display:false}}, y:{stacked:true, title:{display:true,text:'리뷰 수'}, grid:{color:'rgba(0,0,0,0.05)'}} },
+          plugins:{ legend:{position:'bottom'} } }
+      });
+
+      new Chart(document.getElementById('themeChart'), {
+        type:'bar',
+        data:{
+          labels:['재미있다','Hades 비교','로그라이크','전투/액션','난이도(과도)','조작(키마)','사운드트랙','가격/가성비','반복성/콘텐츠','스토리','버그/성능'],
+          datasets:[
+            { label:'긍정 리뷰 언급', data:[124,101,80,73,36,26,25,24,20,16,14], backgroundColor:'rgba(126,211,33,0.75)', stack:'t' },
+            { label:'부정 리뷰 언급', data:[15,21,14,13,14,4,2,2,10,2,8], backgroundColor:'rgba(208,2,27,0.7)', stack:'t' } ]},
+        options:{ indexAxis:'y', responsive:true, maintainAspectRatio:false,
+          scales:{ x:{stacked:true, title:{display:true,text:'언급 리뷰 수'}, grid:{color:'rgba(0,0,0,0.05)'}}, y:{stacked:true, grid:{display:false}} },
+          plugins:{ legend:{position:'bottom'} } }
+      });
+
+      new Chart(document.getElementById('langChart'), {
+        type:'bar',
+        data:{
+          labels:['English','Russian','中文(간체)','한국어','German','Spanish','Portuguese(BR)','LATAM','French','中文(번체)'],
+          datasets:[{ label:'리뷰 수', data:[270,23,16,9,7,7,6,4,3,3], backgroundColor:'rgba(74,144,226,0.75)' }]},
+        options:{ indexAxis:'y', responsive:true, maintainAspectRatio:false,
+          scales:{ x:{ title:{display:true,text:'리뷰 수'}, grid:{color:'rgba(0,0,0,0.05)'} }, y:{grid:{display:false}} },
+          plugins:{ legend:{display:false} } }
+      });
+
+      new Chart(document.getElementById('impactChart'), {
+        type:'scatter',
+        data:{
+          datasets:[
+            { label:'#1 킥오프 얼라인먼트', data:[{x:7,y:9}], backgroundColor:C.blueD, pointRadius:9 },
+            { label:'#2 보수적 예측 공식', data:[{x:2,y:8}], backgroundColor:C.green, pointRadius:9 },
+            { label:'#3 인지도 게이트', data:[{x:6,y:9}], backgroundColor:C.blue, pointRadius:9 },
+            { label:'#4 데모 + Next Fest', data:[{x:3,y:8}], backgroundColor:C.green, pointRadius:9 },
+            { label:'#5 EA 경로 디폴트', data:[{x:7,y:8}], backgroundColor:C.blue, pointRadius:9 },
+            { label:'#6 캘린더 리스크 평가', data:[{x:2,y:6}], backgroundColor:C.green, pointRadius:9 },
+            { label:'#7 핵심 스트리머 확보', data:[{x:5,y:7}], backgroundColor:C.orange, pointRadius:9 },
+            { label:'#8 장르 코어 보상 검증', data:[{x:4,y:9}], backgroundColor:C.red, pointRadius:9 }
+          ]
+        },
+        options:{
+          responsive:true, maintainAspectRatio:false,
+          scales:{
+            x:{ min:0, max:10, title:{display:true,text:'Effort (실행 난이도)'}, grid:{color:'rgba(0,0,0,0.05)'} },
+            y:{ min:0, max:10, title:{display:true,text:'Impact (판매 영향)'}, grid:{color:'rgba(0,0,0,0.05)'} }
+          },
+          plugins:{ legend:{position:'bottom', labels:{boxWidth:10, font:{size:11}} },
+            tooltip:{ callbacks:{ label:ctx=>' '+ctx.dataset.label+' (Impact '+ctx.parsed.y+' / Effort '+ctx.parsed.x+')' } } }
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
